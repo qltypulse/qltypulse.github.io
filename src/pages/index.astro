@@ -1,0 +1,1062 @@
+---
+import data from '../data/conference.json';
+import '../styles/global.css';
+import logoSvg from '../logos/qltypulse.svg?raw';
+
+const { event, agenda, partners, photoGallery, pastEditions, faq } = data;
+const photoCount = photoGallery.albums.reduce((count, album) => count + album.photoCount, 0);
+const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '#F4F2FF').replaceAll('#30b18f', '#FF5B73');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{event.name} — Software Quality Engineering Conference in Lithuania</title>
+    <meta name="description" content={event.visionText} />
+  </head>
+  <body class="signal-theme signal-site bg-[#08080A] text-zinc-100 antialiased selection:bg-emerald-400 selection:text-zinc-950">
+    <header class="signal-header">
+      <a class="signal-logo" href="/" aria-label="QLTY PULSE home" set:html={neonLogo}></a>
+      <nav class="signal-nav" aria-label="Main navigation">
+        <a href="#vision">The event</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#gallery">Photos</a>
+        <a href="#past-editions">Archive</a>
+        <a href="#venue">Venue</a>
+        <a href="#faq">FAQ</a>
+        <a href="/donate">Donate 1.2%</a>
+      </nav>
+      <a class="signal-header-cta" href="#register">Stay in the loop <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="signal-hero">
+        <div class="signal-copy">
+          <p class="signal-status"><span></span> QUALITY IS ALWAYS IN MOTION</p>
+          <h1>Feel the<br /><span>pulse.</span></h1>
+          <p>{event.visionText}</p>
+          <div class="signal-actions">
+            <a class="signal-button" href="#past-editions">Discover the archive <span aria-hidden="true">↗</span></a>
+            <a class="signal-secondary" href="#register">Join the waitlist <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="signal-meta">{event.city.toUpperCase()} <b>·</b> {event.edition.toUpperCase()}</p>
+        </div>
+        <div class="pulse-art" aria-hidden="true">
+          <div class="pulse-orbit orbit-one"></div>
+          <div class="pulse-orbit orbit-two"></div>
+          <div class="pulse-orbit orbit-three"></div>
+          <div class="pulse-core">Q<span>·</span></div>
+          <span class="pulse-tag tag-top">QUALITY / 01</span>
+          <span class="pulse-tag tag-bottom">COMMUNITY /∞</span>
+          <svg class="pulse-wave" viewBox="0 0 640 120" preserveAspectRatio="none">
+            <path d="M0 60H95l22-1 16-9 13 20 17-44 20 73 18-40h47l17-2 14-13 12 28 16-45 18 58 16-30h54l18-1 15-12 15 24 16-37 18 49 16-23h65" />
+          </svg>
+        </div>
+      </section>
+
+      <section class="signal-stats" aria-label="QLTY PULSE at a glance">
+        <div><strong>{photoGallery.albums.length.toString().padStart(2, '0')}</strong><span>EDITIONS<br />AND COUNTING</span></div>
+        <div><strong>100<span>%</span></strong><span>COMMUNITY<br />POWERED</span></div>
+        <div><strong>{photoCount}+</strong><span>MEMORIES<br />IN THE ARCHIVE</span></div>
+        <a href="#vision">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+      </section>
+
+    <!-- Vision & Key Stats -->
+    <section id="vision" class="reveal border-b border-zinc-800/70 py-16">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Community Mission</p>
+          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">{event.visionTitle}</h2>
+          <p class="mt-4 leading-relaxed text-zinc-300">
+            {event.visionText}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            Hosted in Lithuania, QLTY PULSE brings together QA engineers, SDETs, developers, and engineering leaders for practical talks and candid peer discussions—completely free of charge.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 lg:col-span-5">
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
+            <div class="text-3xl font-extrabold text-emerald-400">100%</div>
+            <div class="mt-1 text-sm text-zinc-400">Free-of-charge community tickets</div>
+          </div>
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
+            <div class="text-3xl font-extrabold text-white">300+</div>
+            <div class="mt-1 text-sm text-zinc-400">Event photos archived on Flickr</div>
+          </div>
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
+            <div class="text-3xl font-extrabold text-white">3</div>
+            <div class="mt-1 text-sm text-zinc-400">Editions (2024, 2025, 2026)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda & Speakers -->
+    <section id="agenda" class="reveal border-b border-zinc-800/70 py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Schedule & Lineup</p>
+            <h2 class="mt-2 text-3xl font-bold text-white">Conference Agenda</h2>
+          </div>
+        </div>
+
+        <div class="mt-8 space-y-3" id="agenda-list">
+        Coming soon - stay tuned :)
+          {agenda.map((item) => (
+            <div
+              data-type={item.type}
+              class="agenda-card rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition hover:border-zinc-700"
+            >
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-start gap-4">
+                  <span class="mt-0.5 rounded-md bg-zinc-800 px-2.5 py-1 font-mono text-xs font-bold text-emerald-400">
+                    {item.time}
+                  </span>
+                  {item.avatar && (
+                    <img
+                      src={item.avatar}
+                      alt={item.speaker}
+                      class="h-12 w-12 shrink-0 rounded-full border border-zinc-700 object-cover"
+                      loading="lazy"
+                    />
+                  )}
+                  <div>
+                    <h3 class="text-base font-bold text-white sm:text-lg">{item.title}</h3>
+                    {item.speaker && (
+                      <p class="mt-1 text-sm text-zinc-300">
+                        <span class="font-semibold text-emerald-300">{item.speaker}</span>
+                        {item.company && <span class="text-zinc-400"> • {item.company}</span>}
+                      </p>
+                    )}
+                    {item.abstract && (
+                      <p class="mt-2 text-sm leading-relaxed text-zinc-400">{item.abstract}</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Photo Gallery (Flickr Integration) -->
+    <section id="gallery" class="reveal border-b border-zinc-800/70 py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Community Memories</p>
+            <h2 class="mt-2 text-3xl font-bold text-white">Event Photo Gallery</h2>
+            <p class="mt-2 text-sm text-zinc-400">
+              Captured by {photoGallery.photographer} across QLTY Pulse 2024, 2025, and 2026.
+            </p>
+          </div>
+          <a
+            href={event.flickrAlbumsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-400/10 px-4 py-2 text-xs font-bold text-emerald-300 transition hover:bg-emerald-400 hover:text-zinc-950"
+          >
+            Browse All 309 Photos on Flickr ↗
+          </a>
+        </div>
+
+        <!-- Album Quick Cards -->
+        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+          {photoGallery.albums.map((album) => (
+            <a
+              href={album.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 transition hover:border-emerald-400/50"
+            >
+              <div class="flex items-center justify-between">
+                <span class="rounded-md bg-emerald-400/15 px-2.5 py-1 text-xs font-bold text-emerald-300">
+                  {album.year} Album
+                </span>
+                <span class="text-xs font-medium text-zinc-400 group-hover:text-emerald-300">
+                  {album.photoCount} photos ↗
+                </span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white group-hover:text-emerald-300">{album.title}</h3>
+              <p class="mt-1.5 text-sm text-zinc-400">{album.caption}</p>
+            </a>
+          ))}
+        </div>
+
+        <!-- Highlight Photo Grid -->
+        <div class="mt-8 grid gap-5 sm:grid-cols-2">
+          {photoGallery.highlights.map((photo) => (
+            <a
+              href={photo.flickrUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900"
+            >
+              <img
+                src={photo.src}
+                alt={photo.label}
+                class="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                loading="lazy"
+              />
+              <div class="flex items-center justify-between border-t border-zinc-800/80 bg-zinc-950/90 px-4 py-3">
+                <span class="text-xs font-medium text-zinc-200">{photo.label}</span>
+                <span class="text-xs font-semibold text-emerald-400">Open Album ↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Past Editions (YouTube Talks) -->
+    <section id="past-editions" class="reveal border-b border-zinc-800/70 py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Video Archive</p>
+            <h2 class="mt-2 text-3xl font-bold text-white">Past Editions Talks</h2>
+            <div class="mt-3 flex gap-2">
+              <a href="/2024" class="text-xs font-semibold text-zinc-400 transition hover:text-emerald-300">2024 edition</a>
+              <span class="text-zinc-700">•</span>
+              <a href="/2025" class="text-xs font-semibold text-zinc-400 transition hover:text-emerald-300">2025 edition</a>
+              <span class="text-zinc-700">•</span>
+              <a href="/2026" class="text-xs font-semibold text-zinc-400 transition hover:text-emerald-300">2026 edition</a>
+            </div>
+          </div>
+          <div class="flex gap-2" id="year-filters">
+            <button data-year="all" class="year-btn rounded-lg bg-emerald-400 px-3.5 py-1.5 text-xs font-bold text-zinc-950">All</button>
+            <button data-year="2026" class="year-btn rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-zinc-300">2026</button>
+            <button data-year="2025" class="year-btn rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-zinc-300">2025</button>
+            <button data-year="2024" class="year-btn rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-zinc-300">2024</button>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="talks-grid">
+          {pastEditions.map((talk) => (
+            <div
+              data-year={talk.year}
+              class="talk-card flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 transition hover:border-zinc-700"
+            >
+              <div>
+                {talk.videoId ? (
+                  <button
+                    type="button"
+                    data-video-id={talk.videoId}
+                    data-video-title={talk.title}
+                    class="play-video-btn group relative block aspect-video w-full overflow-hidden bg-zinc-950 text-left"
+                  >
+                    <img
+                      src={`https://i.ytimg.com/vi/${talk.videoId}/hqdefault.jpg`}
+                      alt={talk.title}
+                      class="h-full w-full object-cover opacity-85 transition group-hover:scale-105 group-hover:opacity-100"
+                      loading="lazy"
+                    />
+                    <span class="absolute inset-0 flex items-center justify-center bg-black/35">
+                      <span class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-400 text-zinc-950 shadow-lg">
+                        ▶
+                      </span>
+                    </span>
+                  </button>
+                ) : (
+                  <a
+                    href={talk.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex aspect-video w-full flex-col items-center justify-center bg-zinc-950/90 p-6 text-center transition hover:bg-zinc-900"
+                  >
+                    <span class="rounded-full border border-zinc-700 px-3 py-1 text-xs font-semibold text-zinc-400">
+                      QLTY PULSE {talk.year}
+                    </span>
+                    <span class="mt-3 text-xs font-medium text-emerald-400">Watch on YouTube Channel ↗</span>
+                  </a>
+                )}
+                <div class="p-5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">{talk.year}</span>
+                  <h3 class="mt-1.5 text-base font-bold leading-snug text-white">{talk.title}</h3>
+                  <p class="mt-2 text-sm text-zinc-400">{talk.speaker}</p>
+                </div>
+              </div>
+              <div class="border-t border-zinc-800/80 px-5 py-3">
+                <a
+                  href={talk.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-semibold text-zinc-300 transition hover:text-emerald-400"
+                >
+                  Open on YouTube ↗
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="reveal border-b border-zinc-800/70 py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="text-center text-xs font-semibold uppercase tracking-widest text-zinc-400">
+          Supported by Lithuanian & Global Tech Leaders
+        </p>
+        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {partners.map((partner) => (
+            <a
+              href={partner.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-3 opacity-85 transition hover:border-emerald-400/40 hover:opacity-100"
+              style="background-color: white;"
+            >
+              <img src={partner.logo} alt={partner.name} class="h-12 w-auto object-contain" loading="lazy"/>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue & Map -->
+    <section id="venue" class="reveal border-b border-zinc-800/70 py-20">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Location</p>
+          <h2 class="mt-2 text-3xl font-bold text-white">{event.venue.name}</h2>
+          <p class="mt-3 text-base text-zinc-300">{event.venue.address}</p>
+          <p class="mt-2 text-sm text-zinc-400">
+            Location to be announced soon
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="reveal border-b border-zinc-800/70 py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <p class="text-center text-xs font-semibold uppercase tracking-widest text-emerald-400">Good to Know</p>
+        <h2 class="mt-2 text-center text-3xl font-bold text-white">Frequently Asked Questions</h2>
+        <div class="mt-10 space-y-3">
+          {faq.map((item) => (
+            <details class="group rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between text-base font-bold text-white">
+                <span>{item.question}</span>
+                <span class="text-emerald-400 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-zinc-400">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration & Sponsor Forms -->
+    <section id="register" class="reveal py-20">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
+          <span class="rounded-md bg-zinc-800 px-2.5 py-1 text-xs font-bold text-zinc-300">Speakers</span>
+          <h3 class="mt-3 text-2xl font-bold text-white">Become a Speaker</h3>
+          <p class="mt-2 text-sm text-zinc-400">
+            Propose a talk for the next QLTY PULSE.
+          </p>
+
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSe0QeDLxDMMNPgDWAr142ZnTi61Vuwdh_TwaO-bZ6M19ng8bg/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex w-full items-center justify-center rounded-lg border border-emerald-400/60 bg-emerald-400/10 px-5 py-3 text-sm font-bold text-emerald-300 transition hover:bg-emerald-400 hover:text-zinc-950"
+          >
+            Register here ↗
+          </a>
+        </div>
+        <!-- Attendee Registration -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
+          <span class="rounded-md bg-emerald-400/15 px-2.5 py-1 text-xs font-bold text-emerald-300">Attendees</span>
+          <h3 class="mt-3 text-2xl font-bold text-white">Join the Waitlist</h3>
+          <p class="mt-2 text-sm text-zinc-400">
+            Leave your details to get a notification when registration opens.
+          </p>
+          <form action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-4">
+            <input type="hidden" name="access_key" value="87b90d1b-1b24-448e-98c8-d6dac5241120" />
+            <input type="hidden" name="subject" value="QLTY PULSE Attendee Registration" />
+            <div>
+              <label class="block text-xs font-semibold uppercase text-zinc-400">Full Name</label>
+              <input
+                type="text"
+                name="name"
+                required
+                placeholder="Vardenis Pavardenis"
+                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-zinc-400">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="you@company.com"
+                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-zinc-400">Company / Role</label>
+              <input
+                type="text"
+                name="role"
+                placeholder="QA Engineer / SDET"
+                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full rounded-lg bg-emerald-400 px-5 py-3 text-sm font-bold text-zinc-950 transition hover:bg-emerald-300"
+            >
+              Notify Me
+            </button>
+          </form>
+        </div>
+
+        <!-- Sponsor-->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
+          <span class="rounded-md bg-zinc-800 px-2.5 py-1 text-xs font-bold text-zinc-300">Partners</span>
+          <h3 class="mt-3 text-2xl font-bold text-white">Become a Sponsor</h3>
+          <p class="mt-2 text-sm text-zinc-400">
+            Support the Lithuanian QA community in the next QLTY PULSE.
+          </p>
+          <a href="public/files/Sponsorship - 2027.pdf" target="_blank" rel="noopener">More info here</a>
+          <form action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-4">
+            <input type="hidden" name="access_key" value="2ab684d4-6b03-4ff0-a9b3-ae5467f56ba1" />
+            <input type="hidden" name="subject" value="QLTY PULSE Partner" />
+            <div>
+              <label class="block text-xs font-semibold uppercase text-zinc-400">Your Name & Company</label>
+              <input
+                type="text"
+                name="organization"
+                required
+                placeholder="Name — Company"
+                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-zinc-400">Work Email</label>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="partner@company.com"
+                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-zinc-400">Inquiry Type & Message</label>
+              <textarea
+                name="message"
+                rows="3"
+                required
+                placeholder="Interested in sponsoring or submitting a talk abstract..."
+                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full rounded-lg border border-emerald-400/60 bg-emerald-400/10 px-5 py-3 text-sm font-bold text-emerald-300 transition hover:bg-emerald-400 hover:text-zinc-950"
+            >
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Lightbox Modal -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
+      <div class="w-full max-w-4xl overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-950">
+        <div class="flex items-center justify-between border-b border-zinc-800 px-5 py-3">
+          <h4 id="modal-title" class="truncate text-sm font-bold text-white">Talk Video</h4>
+          <button id="close-modal" class="rounded-lg px-2.5 py-1 text-sm font-bold text-zinc-400 hover:text-white">✕</button>
+        </div>
+        <div class="aspect-video w-full bg-black">
+          <iframe
+            id="modal-iframe"
+            class="h-full w-full"
+            src=""
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800/80 py-10 text-center text-xs text-zinc-500">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p>© {new Date().getFullYear()} {event.name} — Software Quality Community Conference in Lithuania.</p>
+        <div class="mt-3 flex justify-center gap-6">
+          <a href={event.youtubeChannel} target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300">YouTube</a>
+          <a href="https://www.linkedin.com/company/qlty-pulse/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300">LinkedIn</a>
+          <a href={event.flickrAlbumsUrl} target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300">Flickr Photos</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.body.classList.add('motion-ready');
+        revealItems.forEach((item) => revealObserver.observe(item));
+      }
+
+      // Agenda Filter
+      document.querySelectorAll('.agenda-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.agenda-btn').forEach((b) => {
+            b.className = 'agenda-btn rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-zinc-300 hover:border-zinc-500';
+          });
+          btn.className = 'agenda-btn rounded-lg bg-emerald-400 px-3.5 py-1.5 text-xs font-bold text-zinc-950';
+          document.querySelectorAll('.agenda-card').forEach((card) => {
+            const type = card.getAttribute('data-type');
+            (card as HTMLElement).style.display = filter === 'all' || type === filter ? 'block' : 'none';
+          });
+        });
+      });
+
+      // Past Talks Year Filter
+      document.querySelectorAll('.year-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const year = btn.getAttribute('data-year');
+          document.querySelectorAll('.year-btn').forEach((b) => {
+            b.className = 'year-btn rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-zinc-300';
+          });
+          btn.className = 'year-btn rounded-lg bg-emerald-400 px-3.5 py-1.5 text-xs font-bold text-zinc-950';
+          document.querySelectorAll('.talk-card').forEach((card) => {
+            const cardYear = card.getAttribute('data-year');
+            (card as HTMLElement).style.display = year === 'all' || cardYear === year ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // YouTube Modal
+      const modal = document.getElementById('video-modal');
+      const iframe = document.getElementById('modal-iframe') as HTMLIFrameElement;
+      const modalTitle = document.getElementById('modal-title');
+      document.querySelectorAll('.play-video-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-video-id');
+          const title = btn.getAttribute('data-video-title');
+          if (iframe && id) iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+          if (modalTitle && title) modalTitle.textContent = title;
+          modal?.classList.remove('hidden');
+          modal?.classList.add('flex');
+        });
+      });
+      document.getElementById('close-modal')?.addEventListener('click', () => {
+        if (iframe) iframe.src = '';
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  :global(body.signal-site) {
+    background:
+      radial-gradient(ellipse at 50% -20%, #28202a 0, transparent 48%),
+      #08080a;
+  }
+
+  .signal-nav {
+    align-items: center;
+    display: flex;
+    gap: clamp(12px, 1.8vw, 26px);
+    justify-content: center;
+  }
+
+  .signal-nav a {
+    color: #a2a0a7;
+    font-size: 11px;
+    transition: color .2s;
+    white-space: nowrap;
+  }
+
+  .signal-nav a:hover,
+  .signal-secondary:hover {
+    color: #ff5b73;
+  }
+
+  .signal-hero {
+    align-items: center;
+    background:
+      radial-gradient(ellipse at 76% 45%, #fa486615, transparent 34%),
+      linear-gradient(180deg, #121116 0%, #101015 100%);
+    border-bottom: 1px solid #ffffff1c;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin: 0 auto;
+    min-height: min(680px, calc(100vh - 78px));
+    overflow: hidden;
+    padding: 62px max(8vw, 32px);
+  }
+
+  .signal-copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .signal-status {
+    color: #ff8394;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: .12em;
+    margin: 0;
+  }
+
+  .signal-status > span {
+    animation: signal-blink 1.6s ease-in-out infinite;
+    background: #ff5b73;
+    border-radius: 50%;
+    display: inline-block;
+    height: 7px;
+    margin-right: 8px;
+    width: 7px;
+  }
+
+  .signal-copy h1 {
+    font-size: clamp(76px, 10.3vw, 132px);
+    letter-spacing: -.09em;
+    line-height: .78;
+    margin: 31px 0 27px;
+  }
+
+  .signal-copy h1 span {
+    color: #ff5b73;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .signal-copy > p:not(.signal-status, .signal-meta) {
+    color: #aaa7b0;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 470px;
+  }
+
+  .signal-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 29px;
+  }
+
+  .signal-button {
+    background: #ff5b73;
+    border-radius: 3px;
+    color: #111116;
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 15px 17px;
+    transition: background .2s, transform .2s;
+  }
+
+  .signal-button span {
+    margin-left: 14px;
+  }
+
+  .signal-button:hover {
+    background: #ff9a87;
+    transform: translateY(-2px);
+  }
+
+  .signal-secondary {
+    color: #d4d0d7;
+    font-size: 12px;
+    transition: color .2s;
+  }
+
+  .signal-secondary span {
+    color: #ff5b73;
+    margin-left: 6px;
+  }
+
+  .signal-meta {
+    color: #85828d;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: .08em;
+    margin-top: 26px;
+  }
+
+  .signal-meta b {
+    color: #ff5b73;
+    margin: 0 5px;
+  }
+
+  .pulse-art {
+    align-items: center;
+    display: flex;
+    height: 390px;
+    justify-content: center;
+    position: relative;
+  }
+
+  .pulse-orbit {
+    animation: orbit 18s linear infinite;
+    border: 1px solid #ff5b733c;
+    border-radius: 50%;
+    height: 240px;
+    position: absolute;
+    transform: rotate(-30deg) scaleY(.42);
+    width: min(360px, 82%);
+  }
+
+  .orbit-two {
+    animation-direction: reverse;
+    height: 280px;
+    transform: rotate(38deg) scaleY(.5);
+    width: min(390px, 88%);
+  }
+
+  .orbit-three {
+    animation-duration: 27s;
+    border-color: #9880ff44;
+    height: 320px;
+    transform: rotate(90deg) scaleY(.38);
+    width: min(420px, 94%);
+  }
+
+  .pulse-core {
+    align-items: center;
+    animation: core-pulse 3s ease-in-out infinite;
+    background: radial-gradient(circle at 35% 30%, #ff8a87, #ff4569 60%, #9b255f);
+    border-radius: 50%;
+    box-shadow: 0 0 60px #ff456963, 0 0 120px #ff456923;
+    color: #171116;
+    display: flex;
+    font-size: 72px;
+    font-weight: 900;
+    height: 150px;
+    justify-content: center;
+    letter-spacing: -.12em;
+    width: 150px;
+  }
+
+  .pulse-core span {
+    color: #fff;
+  }
+
+  .pulse-tag {
+    color: #aaa7b0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9px;
+    letter-spacing: .15em;
+    position: absolute;
+  }
+
+  .tag-top {
+    right: 12%;
+    top: 12%;
+  }
+
+  .tag-bottom {
+    bottom: 12%;
+    left: 7%;
+  }
+
+  .pulse-wave {
+    height: 100px;
+    left: -3%;
+    overflow: visible;
+    position: absolute;
+    top: 37%;
+    width: 106%;
+  }
+
+  .pulse-wave path {
+    animation: wave-shift 5s linear infinite;
+    fill: none;
+    stroke: #ff7180;
+    stroke-dasharray: 8 5;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .signal-stats {
+    align-items: center;
+    background: #101015;
+    border-bottom: 1px solid #ffffff1c;
+    border-top: 1px solid #ffffff1c;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 1.2fr;
+    padding: 24px max(8vw, 32px);
+  }
+
+  .signal-stats > div {
+    align-items: center;
+    display: flex;
+    gap: 13px;
+    min-height: 44px;
+    padding-right: 32px;
+    position: relative;
+  }
+
+  .signal-stats > div::after {
+    background: #ffffff20;
+    content: "";
+    height: 32px;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+  }
+
+  .signal-stats strong {
+    color: #ff5b73;
+    font-size: 28px;
+    letter-spacing: -.06em;
+  }
+
+  .signal-stats strong span {
+    font-size: 16px;
+  }
+
+  .signal-stats > div > span {
+    color: #98959e;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .signal-stats > a {
+    color: #9c99a3;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9px;
+    justify-self: end;
+    letter-spacing: .08em;
+  }
+
+  .signal-stats > a span {
+    color: #ff5b73;
+    font-size: 13px;
+    margin-left: 5px;
+  }
+
+  .signal-site main > section[id] {
+    scroll-margin-top: 90px;
+  }
+
+  .signal-site main > section:not(.signal-hero, .signal-stats) {
+    background-color: #0c0c0f;
+  }
+
+  .signal-site main > section h2 {
+    letter-spacing: -.045em;
+  }
+
+  .signal-site .agenda-card,
+  .signal-site #talks-grid .talk-card,
+  .signal-site #gallery a,
+  .signal-site #register > div > div,
+  .signal-site details {
+    transition: border-color .25s, background-color .25s, transform .25s, box-shadow .25s;
+  }
+
+  .signal-site .agenda-card:hover,
+  .signal-site #talks-grid .talk-card:hover,
+  .signal-site #gallery a:hover,
+  .signal-site #register > div > div:hover,
+  .signal-site details:hover {
+    border-color: #ff5b735c;
+    box-shadow: 0 12px 35px #0003;
+    transform: translateY(-3px);
+  }
+
+  .signal-site .year-btn,
+  .signal-site .play-video-btn span span {
+    transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+  }
+
+  :global(body.motion-ready) .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+
+  :global(body.motion-ready) .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes orbit {
+    to { rotate: 360deg; }
+  }
+
+  @keyframes core-pulse {
+    50% { scale: 1.055; }
+  }
+
+  @keyframes signal-blink {
+    50% { opacity: .35; }
+  }
+
+  @keyframes wave-shift {
+    to { stroke-dashoffset: -52; }
+  }
+
+  @media (max-width: 1040px) {
+    .signal-header {
+      flex-wrap: wrap;
+      gap: 12px 20px;
+    }
+
+    .signal-nav {
+      flex: 1;
+      gap: 14px;
+    }
+
+    .signal-nav a {
+      font-size: 10px;
+    }
+
+    .signal-hero {
+      padding-left: 6vw;
+      padding-right: 6vw;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .signal-header {
+      padding: 12px 18px 0;
+    }
+
+    .signal-header-cta {
+      font-size: 10px;
+      padding: 9px 10px;
+    }
+
+    .signal-nav {
+      flex-basis: 100%;
+      justify-content: flex-start;
+      margin: 0 -18px;
+      order: 3;
+      overflow-x: auto;
+      padding: 0 18px 12px;
+      scrollbar-width: none;
+    }
+
+    .signal-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .signal-hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding: 72px 7vw 26px;
+    }
+
+    .signal-copy h1 {
+      font-size: clamp(76px, 18vw, 112px);
+    }
+
+    .pulse-art {
+      height: 300px;
+      margin: 18px auto 0;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .pulse-core {
+      height: 120px;
+      width: 120px;
+    }
+
+    .signal-stats {
+      gap: 18px 0;
+      grid-template-columns: 1fr 1fr;
+      padding: 22px 7vw;
+    }
+
+    .signal-stats > div:nth-child(2) {
+      padding-right: 0;
+    }
+
+    .signal-stats > div::after {
+      display: none;
+    }
+
+    .signal-stats > a {
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .signal-header {
+      gap: 9px;
+    }
+
+    .signal-header-cta {
+      font-size: 9px;
+      padding: 8px;
+    }
+
+    .signal-hero {
+      padding-top: 56px;
+    }
+
+    .signal-copy h1 {
+      font-size: 76px;
+    }
+
+    .signal-actions {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .signal-stats {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .signal-stats strong {
+      font-size: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+
+    .pulse-orbit,
+    .pulse-core,
+    .pulse-wave path,
+    .signal-status > span {
+      animation: none !important;
+    }
+
+    :global(body.motion-ready) .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

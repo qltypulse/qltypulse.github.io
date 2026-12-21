@@ -1,0 +1,230 @@
+{
+  "event": {
+    "name": "QLTY PULSE",
+    "edition": "2026 / Community Edition",
+    "tagline": "Gauging the pulse of software quality engineering in Lithuania.",
+    "visionTitle": "Our vision to QLTY PULSE Conference",
+    "visionText": "QLTY PULSE is a free-of-charge software quality conference for the Lithuanian IT community. Our mission is to gauge the pulse of software quality engineering practices within our community and unlock its potential.",
+    "city": "Lithuania",
+    "venue": {},
+    "youtubeChannel": "https://www.youtube.com/@QLTYPULSE",
+    "flickrAlbumsUrl": "https://www.flickr.com/photos/201574221@N03/albums/with/72177720320957301",
+    "registrationStatus": "Waitlist & Next Edition Updates Open"
+  },
+  "agenda": [
+  ],
+  "partners": [
+  ],
+  "photoGallery": {
+    "photographer": "Rita Birgiel",
+    "albums": [
+      {
+        "year": "2026",
+        "title": "QLTY Pulse 2026",
+        "photoCount": 93,
+        "url": "https://www.flickr.com/photos/201574221@N03/albums/72177720334009552",
+        "coverImage": "/gallery/highlight-2026-1.jpg",
+        "caption": "Keynotes, full house at Cyber City, and community networking."
+      },
+      {
+        "year": "2025",
+        "title": "QLTY Pulse 2025",
+        "photoCount": 123,
+        "url": "https://www.flickr.com/photos/201574221@N03/albums/72177720326661719",
+        "coverImage": "/gallery/highlight-2025-1.jpg",
+        "caption": "Technical talks, lightning sessions, and hallway discussions."
+      },
+      {
+        "year": "2024",
+        "title": "QLTY Pulse 2024",
+        "photoCount": 93,
+        "url": "https://www.flickr.com/photos/201574221@N03/albums/72177720320957301",
+        "coverImage": "/gallery/highlight-2024-1.jpg",
+        "caption": "Inaugural community conference moments in Vilnius."
+      }
+    ],
+    "highlights": [
+      {
+        "src": "/gallery/highlight-2026-1.jpg",
+        "year": "2026",
+        "label": "Intro with a full house at Cyber City.",
+        "flickrUrl": "https://www.flickr.com/photos/201574221@N03/55312774973/in/album-72177720334009552"
+      },
+      {
+        "src": "/gallery/highlight-2026-2.jpg",
+        "year": "2026",
+        "label": "Our speakers for 2026.",
+        "flickrUrl": "https://www.flickr.com/photos/201574221@N03/55311710892/in/album-72177720334009552"
+      },
+      {
+        "src": "/gallery/highlight-2025-1.jpg",
+        "year": "2025",
+        "label": "Our speakers for 2025.",
+        "flickrUrl": "https://www.flickr.com/photos/201574221@N03/54567911612/in/album-72177720326661719"
+      },
+      {
+        "src": "/gallery/highlight-2024-1.jpg",
+        "year": "2024",
+        "label": "First Edition Crowd — QLTY Pulse 2024",
+        "flickrUrl": "https://www.flickr.com/photos/201574221@N03/54049833105/in/album-72177720320957301"
+      }
+    ]
+  },
+  "pastEditions": [
+    {
+      "year": "2026",
+      "title": "Clarity when producing Play",
+      "speaker": "Povilas Katkevičius",
+      "videoId": "I6U4MrH4pSY",
+      "url": "https://www.youtube.com/watch?v=I6U4MrH4pSY"
+    },
+    {
+      "year": "2026",
+      "title": "10 steps of project modernization",
+      "speaker": "Jelena Černyšova",
+      "videoId": "nAHz7eMqDxM",
+      "url": "https://www.youtube.com/watch?v=nAHz7eMqDxM"
+    },
+    {
+      "year": "2026",
+      "title": "Flaky Test Management",
+      "speaker": "Arailym Issayeva",
+      "videoId": "wNlEfSm3dn8",
+      "url": "https://www.youtube.com/watch?v=wNlEfSm3dn8"
+    },
+    {
+      "year": "2026",
+      "title": "Quality at scale: how do we ship 1600+ experiments annually...",
+      "speaker": "Povilas Motūza",
+      "videoId": "9HvSxuDwDx8",
+      "url": "https://www.youtube.com/watch?v=9HvSxuDwDx8"
+    },
+    {
+      "year": "2026",
+      "title": "Can you trust your AI notes? QA for AI in Communications",
+      "speaker": "Ieva Fabriciusa",
+      "videoId": "JAyWbQkiqCk",
+      "url": "https://www.youtube.com/watch?v=JAyWbQkiqCk"
+    },
+    {
+      "year": "2026",
+      "title": "Taming the Zoo: Building a Device Farm Company Actually Uses",
+      "speaker": "Evaldas Sudvajus",
+      "videoId": "d7-804tp3Os",
+      "url": "https://www.youtube.com/watch?v=d7-804tp3Os"
+    },
+    {
+      "year": "2026",
+      "title": "Testing AI with AI: Building Custom Agentic Eval Framework",
+      "speaker": "Tautvydas Ankėnas",
+      "videoId": "8YDV3BCCnAQ",
+      "url": "https://www.youtube.com/watch?v=8YDV3BCCnAQ"
+    },
+    {
+      "year": "2026",
+      "title": "A Fortune-teller Told Me: My Rollercoaster Ride Through Work, Life, and AI",
+      "speaker": "Lina Zubytė",
+      "videoId": "qcQ19Zvn0Pk",
+      "url": "https://www.youtube.com/watch?v=qcQ19Zvn0Pk"
+    },
+    {
+      "year": "2025",
+      "title": "How to digitize the public sector to No.1 in the world?",
+      "speaker": "Eimantas Norkūnas",
+      "videoId": "J3p2ZhUsGDk",
+      "url": "https://www.youtube.com/watch?v=J3p2ZhUsGDk"
+    },
+    {
+      "year": "2025",
+      "title": "Automation: The Go-To Solution for Quality?",
+      "speaker": "Raminta Zapolskė",
+      "videoId": "ed-inPwGsCQ",
+      "url": "https://www.youtube.com/watch?v=ed-inPwGsCQ"
+    },
+    {
+      "year": "2025",
+      "title": "From Test-Code Pains to Agentic Gains: Revolutionizing QA with AI",
+      "speaker": "Asaf Korem",
+      "videoId": "6Y4ENqjSWxs",
+      "url": "https://www.youtube.com/watch?v=6Y4ENqjSWxs"
+    },
+    {
+      "year": "2025",
+      "title": "Understanding Load Testing",
+      "speaker": "Artūrs Jānis Pētersons",
+      "videoId": "vkzRxcZ2TIM",
+      "url": "https://www.youtube.com/watch?v=vkzRxcZ2TIM"
+    },
+    {
+      "year": "2025",
+      "title": "Accelerating Development Through Mocking",
+      "speaker": "Darius Nemeikšis",
+      "videoId": "nn07tOGPgXo",
+      "url": "https://www.youtube.com/watch?v=nn07tOGPgXo"
+    },
+    {
+      "year": "2025",
+      "title": "Scalable Windows test automation - Myth or Reality?",
+      "speaker": "Lukas Makaravičius",
+      "videoId": "dIuKe5FNc9c",
+      "url": "https://www.youtube.com/watch?v=dIuKe5FNc9c"
+    },
+    {
+      "year": "2024",
+      "title": "Striving in the Gap. Impact Engineering",
+      "speaker": "Justas Laužadis",
+      "videoId": "-sVasQ1RcbU",
+      "url": "https://www.youtube.com/watch?v=-sVasQ1RcbU"
+    },
+    {
+      "year": "2024",
+      "title": "Autotests Are Also a Code",
+      "speaker": "Gintarė Pacauskaitė",
+      "videoId": "TIeN0Mhca58",
+      "url": "https://www.youtube.com/watch?v=TIeN0Mhca58"
+    },
+    {
+      "year": "2024",
+      "title": "Omnisend QA: Inside Look",
+      "speaker": "Martynas Luneckas",
+      "videoId": "lxk05cgANs8",
+      "url": "https://www.youtube.com/watch?v=lxk05cgANs8"
+    },
+    {
+      "year": "2024",
+      "title": "From Assurance to Advocacy: How to Drive Quality Culture",
+      "speaker": "Miglė Paškauskė",
+      "videoId": "6Q7dmHHur3c",
+      "url": "https://www.youtube.com/watch?v=6Q7dmHHur3c"
+    },
+    {
+      "year": "2024",
+      "title": "Escaping the 'perfect': Does it actually matter?",
+      "speaker": "Lina Zubytė",
+      "videoId": "hZFLQVmkghE",
+      "url": "https://www.youtube.com/watch?v=hZFLQVmkghE"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is QLTY PULSE really free to attend?",
+      "answer": "Yes! QLTY PULSE is a 100% free-of-charge community conference made possible by our partner companies and volunteer organizers. Registration is required due to venue capacity."
+    },
+    {
+      "question": "Who is this conference for?",
+      "answer": "Software QA engineers, SDETs, test automation specialists, developers, engineering managers, and anyone passionate about building reliable software in Lithuania and the Baltics."
+    },
+    {
+      "question": "What language are the talks in?",
+      "answer": "All sessions and keynotes are delivered in English so the entire local and international tech community in Vilnius can participate."
+    },
+    {
+      "question": "How can my company sponsor QLTY PULSE?",
+      "answer": "Use the Partner inquiry form on this page to reach out to the organizing team. Sponsors help keep tickets free and cover venue, catering, and video recording costs."
+    },
+    {
+      "question": "Can I attend the conference as a speaker?",
+      "answer": "Have a topic to present that you think would suit our audience? Apply to our call for papers and try your chance of becoming one!"
+    }
+  ]
+}

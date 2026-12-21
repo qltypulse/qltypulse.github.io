@@ -1,0 +1,293 @@
+---
+import data from '../data/conference.json';
+import '../styles/global.css';
+import logoSvg from '../logos/qltypulse.svg?raw';
+
+const photos = data.photoGallery.highlights.filter((photo) => photo.year === '2026');
+const talks = data.pastEditions.filter((talk) => talk.year === '2026').slice(0, 3);
+const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '#F4F2FF').replaceAll('#30b18f', '#FF5B73');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Two visual design directions for the QLTY PULSE conference archive." />
+    <title>QLTY PULSE — Design directions</title>
+  </head>
+  <body class="design-preview">
+    <header class="preview-header">
+      <a class="wordmark" href="/" aria-label="QLTY PULSE home"><span class="wordmark-dot"></span> QLTY PULSE</a>
+      <span class="preview-label">DESIGN DIRECTIONS / 2026</span>
+      <a class="back-link" href="/">Back to current site <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">A fresh beat for the archive</p>
+        <h1>Two ways to<br />make quality <em>pulse.</em></h1>
+        <p class="intro-copy">A pair of visual mockups for the QLTY PULSE conference experience. Both keep the community, talks, and memories at the center—just with a more distinctive point of view.</p>
+        <nav class="concept-nav" aria-label="Jump to a design direction">
+          <a href="#editorial"><span>01</span> The Editorial</a>
+          <a href="#signal"><span>02</span> The Signal</a>
+        </nav>
+      </section>
+
+      <section id="editorial" class="concept concept-editorial">
+        <div class="concept-caption">
+          <span class="concept-number">01</span>
+          <div>
+            <p class="eyebrow">Concept one / The Editorial</p>
+            <p>Warm paper, oversized type, and vivid cobalt. A confident conference journal that puts the people and ideas first.</p>
+          </div>
+          <span class="motion-note">MOTION: REVEAL + GENTLE LIFT</span>
+        </div>
+
+        <div class="mock mock-editorial">
+          <div class="editorial-nav">
+            <a class="editorial-logo" href="#editorial">QLTY<span>—</span>PULSE</a>
+            <div class="editorial-links"><a href="#editorial">About</a><a href="#editorial">Programme</a><a href="#editorial">Archive</a></div>
+            <a class="editorial-cta" href="#editorial">Get updates <span>↗</span></a>
+          </div>
+          <div class="editorial-hero">
+            <div class="editorial-copy">
+              <p class="editorial-kicker"><span></span> VILNIUS · LITHUANIA · EDITION 03</p>
+              <h2>Quality<br />is a <i>team</i><br />sport.</h2>
+              <p class="editorial-description">A day for the people who make better software possible. Real stories, sharp ideas, and a community that cares about how we build.</p>
+              <a class="editorial-button" href="#editorial">Explore the 2026 edition <span>↗</span></a>
+            </div>
+            <div class="editorial-art">
+              <img src={photos[0]?.src} alt="The QLTY PULSE community gathered at the 2026 conference" />
+              <div class="issue-stamp"><span>THE</span><strong>QUALITY<br />ISSUE</strong><small>NO. 03 / 2026</small></div>
+              <span class="art-caption">A room full of people moving quality forward.</span>
+            </div>
+          </div>
+          <div class="editorial-ticker" aria-label="Conference facts">
+            <span>COMMUNITY FIRST</span><b>✳</b><span>BUILT IN LITHUANIA</span><b>✳</b><span>OPEN TO EVERYONE</span><b>✳</b><span>COMMUNITY FIRST</span>
+          </div>
+          <div class="editorial-lower">
+            <div class="editorial-section-title"><span>01 / FROM THE ARCHIVE</span><h3>Ideas worth<br />keeping.</h3><a href="#editorial">Browse all talks ↗</a></div>
+            <div class="editorial-talks">
+              {talks.map((talk, index) => (
+                <a class="editorial-talk" href={talk.url} target="_blank" rel="noopener noreferrer">
+                  <span class="talk-index">0{index + 1}</span>
+                  <span><strong>{talk.title}</strong><small>{talk.speaker} · 2026</small></span>
+                  <span class="talk-arrow">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div class="editorial-footer"><span>QLTY PULSE / SOFTWARE QUALITY COMMUNITY</span><span>VILNIUS, LT <b>●</b></span></div>
+        </div>
+      </section>
+
+      <section id="signal" class="concept concept-signal">
+        <div class="concept-caption">
+          <span class="concept-number">02</span>
+          <div>
+            <p class="eyebrow">Concept two / The Signal</p>
+            <p>Deep ink, electric coral, and a living pulse line. More energetic and digital—like stepping into the conference itself.</p>
+          </div>
+          <span class="motion-note">MOTION: PULSE + SCROLL REVEAL</span>
+        </div>
+
+        <div class="mock mock-signal">
+          <div class="signal-nav">
+            <a class="signal-logo" href="#signal" aria-label="QLTY PULSE home" set:html={neonLogo}></a>
+            <div class="signal-links"><a href="#signal">The event</a><a href="#signal">Lineup</a><a href="#signal">Past editions</a></div>
+            <a class="signal-cta" href="#signal">Stay in the loop <span>↗</span></a>
+          </div>
+          <div class="signal-hero">
+            <div class="signal-copy">
+              <p class="signal-status"><span></span> QUALITY IS ALWAYS IN MOTION</p>
+              <h2>Feel the<br /><span>pulse.</span></h2>
+              <p>One day. A hundred perspectives. The Lithuanian software quality community, together in one room.</p>
+              <div class="signal-actions"><a class="signal-button" href="#signal">Discover the archive <span>↗</span></a><span class="signal-meta">VILNIUS, LT <b>·</b> 2026</span></div>
+            </div>
+            <div class="pulse-art" aria-hidden="true">
+              <div class="pulse-orbit orbit-one"></div><div class="pulse-orbit orbit-two"></div><div class="pulse-orbit orbit-three"></div>
+              <div class="pulse-core">Q<span>·</span></div>
+              <div class="pulse-tag tag-top">QUALITY / 01</div><div class="pulse-tag tag-bottom">COMMUNITY /∞</div>
+              <svg class="pulse-wave" viewBox="0 0 640 120" preserveAspectRatio="none"><path d="M0 60H95l22-1 16-9 13 20 17-44 20 73 18-40h47l17-2 14-13 12 28 16-45 18 58 16-30h54l18-1 15-12 15 24 16-37 18 49 16-23h65" /></svg>
+            </div>
+          </div>
+          <div class="signal-stats"><div><strong>03</strong><span>EDITIONS<br />AND COUNTING</span></div><div><strong>100<span>%</span></strong><span>COMMUNITY<br />POWERED</span></div><div><strong>∞</strong><span>WAYS TO<br />IMPROVE QUALITY</span></div><a href="#signal">SCROLL TO EXPLORE <span>↓</span></a></div>
+          <div class="signal-gallery">
+            <div class="signal-gallery-heading"><div><p class="signal-status">THE PEOPLE BEHIND THE PRACTICE</p><h3>Better, <i>together.</i></h3></div><a href="#signal">See the memories ↗</a></div>
+            <div class="signal-photo-grid">
+              {photos.slice(0, 2).map((photo, index) => (
+                <a class:list={['signal-photo', index === 0 && 'photo-wide']} href={photo.flickrUrl} target="_blank" rel="noopener noreferrer">
+                  <img src={photo.src} alt={photo.label} loading="lazy" />
+                  <span>{photo.label}<b>↗</b></span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div class="signal-footer"><a class="signal-logo" href="#signal" aria-label="QLTY PULSE home" set:html={neonLogo}></a><span>GOOD QUESTIONS. BETTER SOFTWARE.</span><span>© 2026</span></div>
+        </div>
+      </section>
+    </main>
+    <footer class="preview-footer">Mockups only — the current site remains unchanged. <a href="/">Return to QLTY PULSE ↗</a></footer>
+  </body>
+</html>
+
+<style>
+  :global(html) { scroll-behavior: smooth; }
+  :global(body.design-preview) { margin: 0; background: #101113; color: #f3f0e9; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+  :global(body.design-preview) a { color: inherit; text-decoration: none; }
+  .preview-header { align-items: center; border-bottom: 1px solid #ffffff1a; display: flex; justify-content: space-between; padding: 18px max(5vw, 22px); }
+  .wordmark { align-items: center; display: inline-flex; font-size: 13px; font-weight: 850; gap: 9px; letter-spacing: .12em; }
+  .wordmark-dot { background: #c7ff4a; border-radius: 50%; box-shadow: 0 0 16px #c7ff4a8c; height: 8px; width: 8px; }
+  .preview-label, .motion-note { color: #858589; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+  .back-link { color: #c7ff4a !important; font-size: 12px; }
+  .intro { margin: auto; max-width: 1000px; padding: 100px 24px 80px; text-align: center; }
+  .eyebrow { color: #c7ff4a; font-size: 10px; font-weight: 800; letter-spacing: .17em; margin: 0 0 18px; text-transform: uppercase; }
+  .intro h1 { font-size: clamp(54px, 9vw, 105px); letter-spacing: -.075em; line-height: .9; margin: 0; }
+  .intro h1 em { color: #c7ff4a; font-family: Georgia, serif; font-weight: 400; }
+  .intro-copy { color: #a4a4a7; line-height: 1.7; margin: 24px auto 30px; max-width: 560px; }
+  .concept-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .concept-nav a { border: 1px solid #ffffff28; border-radius: 99px; font-size: 12px; padding: 11px 16px; transition: background .2s, border-color .2s, transform .2s; }
+  .concept-nav a:hover { background: #ffffff10; border-color: #c7ff4a; transform: translateY(-2px); }
+  .concept-nav span { color: #c7ff4a; font-family: monospace; margin-right: 8px; }
+  .concept { margin: 0 auto 100px; max-width: 1320px; padding: 0 24px; scroll-margin-top: 20px; }
+  .concept-caption { align-items: center; display: grid; gap: 20px; grid-template-columns: 52px 1fr auto; margin: 0 auto 20px; max-width: 1180px; }
+  .concept-number { color: #c7ff4a; font-family: Georgia, serif; font-size: 34px; }
+  .concept-caption .eyebrow { margin-bottom: 5px; }
+  .concept-caption p:last-child { color: #a4a4a7; font-size: 13px; line-height: 1.5; margin: 0; max-width: 590px; }
+  .mock { box-shadow: 0 30px 90px #0008; margin: auto; max-width: 1180px; overflow: hidden; }
+  .mock-editorial { background: #f2efe7; color: #161a20; }
+  .editorial-nav, .signal-nav { align-items: center; display: flex; justify-content: space-between; padding: 22px 5.2%; }
+  .editorial-logo { font-size: 15px; font-weight: 950; letter-spacing: -.05em; }
+  .editorial-logo span { color: #3158ee; margin: 0 4px; }
+  .editorial-links, .signal-links { display: flex; gap: 26px; }
+  .editorial-links a { color: #5e6064; font-size: 11px; transition: color .2s; }
+  .editorial-links a:hover { color: #3158ee; }
+  .editorial-cta { border: 1px solid #171a20; border-radius: 99px; font-size: 10px; padding: 10px 15px; transition: background .2s, color .2s; }
+  .editorial-cta:hover { background: #171a20; color: #f2efe7; }
+  .editorial-cta span { color: #3158ee; margin-left: 6px; }
+  .editorial-hero { align-items: center; display: grid; gap: 4%; grid-template-columns: .92fr 1.08fr; min-height: 450px; padding: 28px 8.5% 46px; }
+  .editorial-kicker { color: #62656b; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+  .editorial-kicker span { background: #3158ee; border-radius: 50%; display: inline-block; height: 7px; margin-right: 7px; width: 7px; }
+  .editorial-copy h2 { font-size: clamp(55px, 8vw, 92px); letter-spacing: -.085em; line-height: .84; margin: 25px 0 18px; }
+  .editorial-copy h2 i { color: #3158ee; font-family: Georgia, serif; font-weight: 400; }
+  .editorial-description { color: #62656b; font-size: 13px; line-height: 1.7; max-width: 350px; }
+  .editorial-button { background: #3158ee; border-radius: 3px; color: white !important; display: inline-block; font-size: 11px; font-weight: 700; margin-top: 14px; padding: 14px 18px; transition: background .2s, transform .2s; }
+  .editorial-button:hover { background: #1638c5; transform: translateY(-2px); }
+  .editorial-button span { margin-left: 14px; }
+  .editorial-art { height: 350px; position: relative; }
+  .editorial-art > img { height: 100%; object-fit: cover; width: 100%; }
+  .issue-stamp { align-items: flex-start; background: #c7ff4a; display: flex; flex-direction: column; justify-content: center; left: -28px; padding: 17px 20px; position: absolute; top: 24px; transform: rotate(-5deg); }
+  .issue-stamp span, .issue-stamp small { font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+  .issue-stamp strong { font-size: 18px; letter-spacing: -.04em; line-height: .95; margin: 7px 0; }
+  .art-caption { background: #f2efe7; bottom: 14px; font-size: 9px; left: -14px; padding: 10px 13px; position: absolute; }
+  .editorial-ticker { align-items: center; background: #171a20; color: #f2efe7; display: flex; gap: 40px; justify-content: center; overflow: hidden; padding: 18px 10px; white-space: nowrap; }
+  .editorial-ticker span { font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+  .editorial-ticker b { color: #c7ff4a; font-size: 13px; }
+  .editorial-lower { display: grid; gap: 7%; grid-template-columns: .7fr 1.3fr; padding: 58px 8.5%; }
+  .editorial-section-title > span { color: #7d8086; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+  .editorial-section-title h3 { font-size: 38px; letter-spacing: -.06em; line-height: .95; margin: 14px 0; }
+  .editorial-section-title > a { color: #3158ee; font-size: 10px; font-weight: 700; }
+  .editorial-talk { align-items: center; border-bottom: 1px solid #171a2025; display: grid; gap: 16px; grid-template-columns: 30px 1fr 20px; padding: 15px 0; transition: padding .2s; }
+  .editorial-talk:hover { padding-left: 8px; }
+  .talk-index { color: #3158ee; font-family: Georgia, serif; font-size: 17px; }
+  .editorial-talk strong, .editorial-talk small { display: block; }
+  .editorial-talk strong { font-size: 12px; }
+  .editorial-talk small { color: #777a80; font-size: 9px; margin-top: 5px; }
+  .talk-arrow { color: #3158ee; }
+  .editorial-footer, .signal-footer { align-items: center; border-top: 1px solid #171a2025; color: #777a80; display: flex; font-size: 8px; justify-content: space-between; letter-spacing: .11em; padding: 18px 5.2%; }
+  .editorial-footer b { color: #3158ee; font-size: 11px; margin-left: 5px; }
+  .mock-signal { background: #111116; color: #f8f6f7; }
+  .signal-logo { align-items: center; display: inline-flex; filter: drop-shadow(0 0 8px #ff5b7335); transition: filter .2s, transform .2s; }
+  .signal-logo:hover { filter: drop-shadow(0 0 11px #ff5b7375); transform: translateY(-2px); }
+  :global(.signal-logo svg) { display: block; height: auto; width: 130px; }
+  .signal-links a { color: #a2a0a7; font-size: 10px; transition: color .2s; }
+  .signal-links a:hover { color: #ff5b73; }
+  .signal-cta { border: 1px solid #ffffff30; border-radius: 3px; font-size: 10px; padding: 10px 13px; transition: background .2s; }
+  .signal-cta:hover { background: #ff5b73; color: #111116; }
+  .signal-cta span { color: #ff5b73; margin-left: 8px; }
+  .signal-hero { align-items: center; display: grid; grid-template-columns: 1fr 1fr; min-height: 405px; overflow: hidden; padding: 30px 8.5% 32px; }
+  .signal-status { color: #ff8394; font-family: monospace; font-size: 9px; letter-spacing: .11em; }
+  .signal-status > span { animation: signal-blink 1.6s ease-in-out infinite; background: #ff5b73; border-radius: 50%; display: inline-block; height: 6px; margin-right: 7px; width: 6px; }
+  .signal-copy h2 { font-size: clamp(68px, 9vw, 110px); letter-spacing: -.09em; line-height: .78; margin: 28px 0; }
+  .signal-copy h2 span { color: #ff5b73; font-family: Georgia, serif; font-style: italic; font-weight: 400; }
+  .signal-copy > p:not(.signal-status) { color: #aaa7b0; font-size: 12px; line-height: 1.7; max-width: 370px; }
+  .signal-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+  .signal-button { background: #ff5b73; border-radius: 3px; color: #111116 !important; font-size: 10px; font-weight: 800; padding: 13px 15px; transition: background .2s, transform .2s; }
+  .signal-button:hover { background: #ff9a87; transform: translateY(-2px); }
+  .signal-button span { margin-left: 10px; }
+  .signal-meta { color: #85828d; font-family: monospace; font-size: 9px; }
+  .signal-meta b { color: #ff5b73; margin: 0 4px; }
+  .pulse-art { align-items: center; display: flex; height: 340px; justify-content: center; position: relative; }
+  .pulse-orbit { animation: orbit 18s linear infinite; border: 1px solid #ff5b733c; border-radius: 50%; height: 240px; position: absolute; transform: rotate(-30deg) scaleY(.42); width: 360px; }
+  .orbit-two { animation-direction: reverse; height: 280px; transform: rotate(38deg) scaleY(.5); width: 390px; }
+  .orbit-three { animation-duration: 27s; border-color: #9880ff44; height: 320px; transform: rotate(90deg) scaleY(.38); width: 420px; }
+  .pulse-core { align-items: center; animation: core-pulse 3s ease-in-out infinite; background: radial-gradient(circle at 35% 30%, #ff8a87, #ff4569 60%, #9b255f); border-radius: 50%; box-shadow: 0 0 60px #ff456963, 0 0 120px #ff456923; display: flex; font-size: 65px; font-weight: 900; height: 138px; justify-content: center; letter-spacing: -.12em; width: 138px; }
+  .pulse-core span { color: #171116; }
+  .pulse-tag { color: #aaa7b0; font-family: monospace; font-size: 8px; letter-spacing: .15em; position: absolute; }
+  .tag-top { right: 12%; top: 12%; }
+  .tag-bottom { bottom: 12%; left: 7%; }
+  .pulse-wave { height: 90px; left: -3%; overflow: visible; position: absolute; top: 39%; width: 106%; }
+  .pulse-wave path { animation: wave-shift 5s linear infinite; fill: none; stroke: #ff7180; stroke-dasharray: 8 5; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .signal-stats { align-items: center; border-bottom: 1px solid #ffffff1c; border-top: 1px solid #ffffff1c; display: grid; grid-template-columns: repeat(3, 1fr) 1.2fr; padding: 22px 8.5%; }
+  .signal-stats > div { align-items: center; border-right: 1px solid #ffffff20; display: flex; gap: 12px; }
+  .signal-stats strong { color: #ff5b73; font-size: 26px; letter-spacing: -.06em; }
+  .signal-stats strong span { font-size: 15px; }
+  .signal-stats > div > span { color: #98959e; font-size: 8px; line-height: 1.45; }
+  .signal-stats > a { color: #9c99a3; font-family: monospace; font-size: 8px; justify-self: end; letter-spacing: .08em; }
+  .signal-stats > a span { color: #ff5b73; font-size: 12px; margin-left: 5px; }
+  .signal-gallery { padding: 42px 8.5% 50px; }
+  .signal-gallery-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 18px; }
+  .signal-gallery-heading .signal-status { margin: 0; }
+  .signal-gallery-heading h3 { font-size: 31px; letter-spacing: -.06em; margin: 8px 0 0; }
+  .signal-gallery-heading h3 i { color: #ff5b73; font-family: Georgia, serif; font-weight: 400; }
+  .signal-gallery-heading > a { color: #ff7180; font-size: 10px; }
+  .signal-photo-grid { display: grid; gap: 12px; grid-template-columns: 1.35fr 1fr; }
+  .signal-photo { min-width: 0; overflow: hidden; position: relative; }
+  .signal-photo img { aspect-ratio: 16 / 8; display: block; filter: saturate(.8); object-fit: cover; transition: filter .35s, transform .5s; width: 100%; }
+  .signal-photo:hover img { filter: saturate(1.1); transform: scale(1.035); }
+  .signal-photo > span { background: linear-gradient(transparent, #000b); bottom: 0; display: flex; font-size: 9px; justify-content: space-between; left: 0; padding: 22px 13px 11px; position: absolute; right: 0; }
+  .signal-photo > span b { color: #ff7180; font-size: 12px; }
+  .signal-footer { border-color: #ffffff20; color: #8d8993; }
+  :global(.signal-footer .signal-logo svg) { width: 105px; }
+  .preview-footer { color: #828287; font-size: 11px; padding: 0 24px 55px; text-align: center; }
+  .preview-footer a { color: #c7ff4a; margin-left: 5px; }
+  @keyframes orbit { to { rotate: 360deg; } }
+  @keyframes core-pulse { 50% { scale: 1.055; } }
+  @keyframes signal-blink { 50% { opacity: .35; } }
+  @keyframes wave-shift { to { stroke-dashoffset: -52; } }
+  @media (max-width: 680px) {
+    .preview-header { gap: 12px; padding: 15px 18px; }
+    .preview-label { display: none; }
+    .intro { padding: 74px 20px 60px; }
+    .concept { margin-bottom: 68px; padding: 0 12px; }
+    .concept-caption { gap: 10px; grid-template-columns: 35px 1fr; }
+    .concept-number { font-size: 27px; }
+    .motion-note { display: none; }
+    .editorial-nav, .signal-nav { padding: 17px 5%; }
+    .editorial-links, .signal-links { display: none; }
+    .editorial-hero { gap: 30px; grid-template-columns: 1fr; padding: 35px 7% 36px; }
+    .editorial-copy h2 { font-size: 66px; }
+    .editorial-art { height: 260px; margin-left: 12px; }
+    .issue-stamp { left: -12px; }
+    .editorial-ticker { gap: 19px; justify-content: flex-start; }
+    .editorial-lower { gap: 25px; grid-template-columns: 1fr; padding: 38px 7%; }
+    .editorial-section-title h3 br { display: none; }
+    .editorial-footer { font-size: 7px; }
+    .signal-hero { grid-template-columns: 1fr; padding: 38px 7% 20px; }
+    .signal-copy h2 { font-size: 82px; }
+    .pulse-art { height: 280px; margin-top: 6px; }
+    .pulse-core { height: 110px; width: 110px; }
+    .signal-stats { gap: 18px 0; grid-template-columns: 1fr 1fr; padding: 18px 7%; }
+    .signal-stats > div:nth-child(2) { border: 0; }
+    .signal-stats > a { justify-self: start; }
+    .signal-gallery { padding: 34px 7%; }
+    .signal-gallery-heading { align-items: start; flex-direction: column; gap: 10px; }
+    .signal-photo-grid { grid-template-columns: 1fr; }
+    .signal-photo img { aspect-ratio: 16 / 9; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+</style>

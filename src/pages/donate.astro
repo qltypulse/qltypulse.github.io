@@ -1,0 +1,209 @@
+---
+import '../styles/global.css';
+import logoSvg from '../logos/qltypulse.svg?raw';
+
+const steps = [
+  {
+    title: 'Log in to VMI EDS',
+    text: 'Go to the State Tax Inspectorate (VMI) Electronic Declaration System:',
+    link: 'https://deklaravimas.vmi.lt',
+    linkText: 'deklaravimas.vmi.lt',
+    detail: 'The easiest way to log in is via online banking or an electronic signature.'
+  },
+  {
+    title: 'Open the support allocation form',
+    detail: 'In the “Deklaravimas” section, select “Pildyti formą”. From the list of frequently used forms, choose “Prašymas skirti paramą” or filter by form code FR0512.',
+    action: 'In the form line, click the globe icon in the “Forma elektroniniam pildymui” section.'
+  },
+  {
+    title: 'Continue or start a new allocation',
+    detail: 'If you have already allocated support in previous years, open the form and click “Tęsti”. You can change the period and percentage distribution, or delete previous recipients and add a new one.',
+    action: 'To add QLTY Pulse, click “Pridėti naują įrašą” and continue to the next steps.'
+  },
+  {
+    title: 'Start a new form if needed',
+    detail: 'If you have not allocated support before, open the form and click “Pradėti” to start a new request.'
+  },
+  {
+    title: 'Find QLTY Pulse as the recipient',
+    detail: 'Enter “Asociacija QLTY Pulse” or legal entity code 307570874 in the recipient search field, then select Asociacija QLTY Pulse.'
+  },
+  {
+    title: 'Set the percentage and period',
+    detail: 'Specify the portion of your tax to allocate: 1.2% or a smaller percentage if you also support other organizations.',
+    action: 'You can allocate personal income tax for up to 5 years in a single request. For example, a declaration for 2026 can cover the period until 2030.'
+  },
+  {
+    title: 'Submit your request',
+    detail: 'Check that all information is correct. Click “Formuoti prašymą” and then “Pateikti” to submit the form.'
+  }
+];
+const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '#F4F2FF').replaceAll('#30b18f', '#FF5B73');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate — Allocate 1.2% | QLTY PULSE</title>
+    <meta name="description" content="Allocate 1.2% of your personal income tax to support Asociacija QLTY Pulse at no additional cost to you." />
+  </head>
+  <body class="signal-theme donate-page bg-[#08080A] text-zinc-100 antialiased selection:bg-emerald-400 selection:text-zinc-950">
+    <header class="signal-header">
+      <a class="signal-logo" href="/" aria-label="QLTY PULSE home" set:html={neonLogo}></a>
+      <a href="/" class="signal-header-cta">Main page <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="donate-hero relative overflow-hidden border-b border-zinc-800/70 py-16 sm:py-24">
+        <div class="pointer-events-none absolute -top-40 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"></div>
+        <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-8">
+              <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Support the community</p>
+              <h1 class="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+                Allocate <span class="text-emerald-400">1.2%</span> of your income tax
+              </h1>
+              <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-300">
+                By allocating 1.2% of your personal income tax to us, you support the Lithuanian QLTY PULSE community at no additional cost to you.
+              </p>
+              <a
+                href="https://deklaravimas.vmi.lt"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-8 inline-flex rounded-lg bg-emerald-400 px-6 py-3 text-sm font-bold text-zinc-950 transition hover:bg-emerald-300"
+              >
+                Open VMI EDS ↗
+              </a>
+            </div>
+
+            <div class="lg:col-span-4">
+              <div class="donate-recipient rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+                <p class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Recipient details</p>
+                <dl class="mt-5 space-y-4">
+                  <div>
+                    <dt class="text-xs text-zinc-500">Recipient / Gavėjas</dt>
+                    <dd class="mt-1 text-lg font-bold text-white">Asociacija QLTY Pulse</dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs text-zinc-500">Legal entity code / Juridinio asmens kodas</dt>
+                    <dd class="mt-1 font-mono text-lg font-bold text-emerald-400">307570874</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-b border-zinc-800/70 py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">VMI EDS guide</p>
+            <h2 class="mt-2 text-3xl font-bold text-white">Step-by-step instructions</h2>
+          </div>
+
+          <ol class="mt-10 grid gap-4 lg:grid-cols-2">
+            {steps.map((step, index) => (
+              <li class="donate-step rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
+                <div class="flex items-start gap-4">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-400 font-mono text-sm font-bold text-zinc-950">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 class="text-base font-bold text-white">{step.title}</h3>
+                    {step.text && <p class="mt-2 text-sm leading-relaxed text-zinc-400">{step.text}</p>}
+                    {step.link && (
+                      <a href={step.link} target="_blank" rel="noopener noreferrer" class="mt-2 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+                        {step.linkText} ↗
+                      </a>
+                    )}
+                    {step.detail && <p class="mt-3 text-sm leading-relaxed text-zinc-400">{step.detail}</p>}
+                    {step.action && <p class="mt-3 text-sm leading-relaxed text-zinc-300">{step.action}</p>}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="mt-12 rounded-2xl border border-emerald-400/25 bg-emerald-400/5 p-6 sm:p-8">
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Thank you</p>
+            <p class="mt-3 max-w-3xl text-xl font-bold leading-relaxed text-white">
+              Your 1.2% helps strengthen the QA community in Lithuania.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-10 text-center text-xs text-zinc-500">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p>© {new Date().getFullYear()} QLTY PULSE — Software Quality Community Conference in Lithuania.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :global(body.donate-page) {
+    background:
+      radial-gradient(ellipse at 50% -18%, #28202a 0, transparent 46%),
+      #08080a;
+  }
+
+  .donate-hero {
+    background:
+      radial-gradient(ellipse at 80% 42%, #fa486615, transparent 33%),
+      linear-gradient(180deg, #121116 0%, #101015 100%);
+  }
+
+  .donate-hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    letter-spacing: -.065em;
+    line-height: .98;
+  }
+
+  .donate-recipient {
+    box-shadow: 0 18px 55px #0003;
+    transition: border-color .25s, transform .25s;
+  }
+
+  .donate-recipient:hover {
+    border-color: #ff5b735c;
+    transform: translateY(-3px);
+  }
+
+  .donate-step {
+    background-image: linear-gradient(135deg, #ffffff04, transparent 60%);
+    transition: background-color .25s, border-color .25s, transform .25s, box-shadow .25s;
+  }
+
+  .donate-step:hover {
+    background-color: #171319;
+    border-color: #ff5b735c;
+    box-shadow: 0 12px 35px #0003;
+    transform: translateY(-3px);
+  }
+
+  .donate-step > div > span {
+    box-shadow: 0 0 18px #ff5b733c;
+  }
+
+  .donate-page main > section:not(.donate-hero) {
+    background: #0c0c0f;
+  }
+
+  @media (max-width: 640px) {
+    .donate-hero h1 {
+      font-size: clamp(40px, 11vw, 58px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .donate-recipient,
+    .donate-step {
+      transition: none;
+    }
+  }
+</style>

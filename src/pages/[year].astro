@@ -1,0 +1,479 @@
+---
+import '../styles/global.css';
+import logoSvg from '../logos/qltypulse.svg?raw';
+import data from '../data/conference.json';
+
+export function getStaticPaths() {
+  return ['2024', '2025', '2026'].map((year) => ({ params: { year } }));
+}
+
+const { year } = Astro.params;
+const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '#F4F2FF').replaceAll('#30b18f', '#FF5B73');
+
+const editions = {
+  '2024': {
+    date: 'October 3, 2024',
+    venue: 'Didžioji g. 28, Vilnius',
+    speakers: [
+      { name: 'Lina Zubytė', company: 'Independent Quality Consultant', talk: 'Escaping the perfect: Does it actually matter?', abstract: 'In this talk, Lina shares her transformation from a gatekeeper QA working with big corporations to an open-minded quality consultant. She explains how to understand what matters, test smarter, and stop treating every potential issue as equally important.', linkedin: 'https://www.linkedin.com/in/linazubyte/', picture: '/speakers/2024-lina.jpg' },
+      { name: 'Gintarė Pacauskaitė', company: 'Senior Test Automation Engineer at Surfshark', talk: 'Autotests are also a code', abstract: 'Ever wondered if your tests are actually doing their homework? Gintarė explores unit testing an automation framework, mutation testing, and performance checks that keep tests effective instead of merely automated.', linkedin: 'https://www.linkedin.com/in/gintare-p-8a144251/', picture: '/speakers/2024-gintare.jpg' },
+      { name: 'Martynas Luneckas', company: 'Senior QA Engineer at Omnisend', talk: 'Omnisend QA: Inside Look', abstract: 'Take a sneak peek at how a small Omnisend QA team integrates with developers to maintain high standards across a complex microservices architecture, including the strategies and tools used to handle day-to-day challenges.', linkedin: 'https://www.linkedin.com/in/martynas-luneckas-2a166b83/', picture: '/speakers/2024-martynas.jpg' },
+      { name: 'Justas Laužadis', company: 'Testing Practice Lead at Cognizant', talk: 'Striving in the Gap. Impact Engineering', abstract: 'Justas introduces the concept of the Gap and how it can model the impact of an individual or team. He shares his practice and tooling for exploring technical, process, and cultural capability gaps.', linkedin: 'https://www.linkedin.com/in/justas-lauzadis/', picture: '/speakers/2024-justas.jpg' },
+      { name: 'Miglė Paškauskė', company: 'QA Guild Lead at Wix', talk: 'From Assurance to Advocacy: How to Drive Quality Culture', abstract: 'Miglė explains the evolution of the QA role at Wix, from quality assurance to proactive quality advocacy. The session offers practical ways to integrate quality into development and empower teams to take ownership.', linkedin: 'http://linkedin.com/in/paskauske-migle/', picture: '/speakers/2024-migle.jpg' },
+      { name: 'Viktorija Poderskytė', company: 'Test Automation Engineer at Vinted', talk: 'Multi-layered testing at Vinted', abstract: 'Explore Vinted’s testing strategy across multiple layers, including A/B tests, performance tests, API integration tests, CI/CD integration, and shift-left defect detection.', linkedin: 'https://www.linkedin.com/in/viktorija-poderskyte-a5b43a80/', picture: '/speakers/2024-viktorija.jpg' },
+      { name: 'Elina Šiškeviča', company: 'Accessibility Testing Department Lead at TestDevLab', talk: 'Ensuring Compliance with the European Accessibility Act', abstract: 'This session explores the European Accessibility Act, its impact on digital products, accessibility testing tools and techniques, and common accessibility issues and statistics.', linkedin: 'https://www.linkedin.com/in/elina-siskevica/', picture: '/speakers/2024-elina.jpg' }
+    ],
+    agenda: [
+      { time: '9:30', title: 'Registration' },
+      { time: '10:00', title: 'Introduction' },
+      { time: '10:10', title: 'Session 1', detail: 'Lina Zubytė — Quality Bits • Martynas Luneckas — Omnisend' },
+      { time: '11:30', title: 'Break' },
+      { time: '12:00', title: 'Session 2 — Blitz Talks', detail: 'Gintarė Pacauskaitė — Surfshark • Justas Laužadis — Cognizant • Miglė Paškauskė — Wix' },
+      { time: '13:30', title: 'Lunch Break' },
+      { time: '14:50', title: 'Session 3', detail: 'Viktorija Poderskytė — Vinted • Elina Šiškeviča — TestDevLab' },
+      { time: '16:10', title: 'Break' },
+      { time: '16:30', title: 'Panel Discussion', detail: 'Lina Zubytė • Šarūnas Urbelis • Sergėjus Bartos' },
+      { time: '18:10', title: 'Socializing' }
+    ]
+  },
+  '2025': {
+    date: 'May 29, 2025',
+    venue: 'Cyber City, Vilnius',
+    speakers: [
+      { name: 'Eimantas Norkūnas', company: 'Citizen | Former Lithuanian Ministry of Environment', talk: 'How to digitize the public sector to No.1 in the world?', abstract: 'The public sector is often described as the most inefficient company in the country. Eimantas shares his journey in government, the real barriers to improvement, and what may make the public sector substantially better.', linkedin: 'https://www.linkedin.com/in/enorkunas/', picture: '/speakers/2025-eimantas.jpg' },
+      { name: 'Raminta Zapolskė', company: 'Test Lead at Cognizant', talk: 'Automation: The Go-To Solution for Quality?', abstract: 'Quality goes beyond automation and new tools. Drawing from experience, Raminta highlights common quality issues and practical solutions that focus on stronger practices and strategies rather than tools alone.', linkedin: 'https://www.linkedin.com/in/raminta-zapolsk%C4%97-13705890/', picture: '/speakers/2025-raminta.jpg' },
+      { name: 'Justas Monkevičius', company: 'QA Engineer at NordPass', talk: 'Supercharging Playwright Test Debugging with AI', abstract: 'This talk introduces a tool that uses AI to inspect Playwright test results and show what went wrong with pictures, making debugging faster for developers and easier to act on.', linkedin: 'https://www.linkedin.com/in/justas-monkevi%C4%8Dius-a3008b1a4/', picture: '/speakers/2025-justas.jpg' },
+      { name: 'Asaf Korem', company: 'Infrastructure Team Lead', talk: 'From Test-Code Pains to Agentic Gains: Revolutionizing QA with AI', abstract: 'With more than three years maintaining Detox, Asaf has seen traditional testing struggle to keep pace with fast-moving products. He explores test maintenance, AI-driven healing, behavior-driven testing, and agentic tools that add intelligence to the testing loop.', linkedin: 'https://www.linkedin.com/in/asaf-korem/', picture: '/speakers/2025-asaf.jpg' },
+      { name: 'Darius Nemeikšis', company: 'Senior Software Quality Assurance Engineer and Team Lead at Hapimag', talk: 'Strategic Business Functionality Testing: Accelerating Development Through Mocking', abstract: 'Introducing mocking solutions as proxies between subsystems can help teams test complex infrastructure, collect valuable data, explore edge cases, and reduce reliance on perfect clean-state environments.', linkedin: 'https://www.linkedin.com/in/darius-nemeik%C5%A1is-2633a636/', picture: '/speakers/2025-darius.jpg' },
+      { name: 'Vaidas Kavaliūnas', company: 'VP of Global Quality Management at CUJO AI', talk: 'Going beyond “have you tried to restart”', abstract: 'If you go looking for trouble, you will find it. Vaidas explores modern IT ownership, fixes that create new responsibilities, and the reality of moving forward and sometimes failing in the process.', linkedin: 'https://www.linkedin.com/in/vaidas-kavaliunas-quality-engineering/', picture: '/speakers/2025-vaidas.jpg' },
+      { name: 'Jurij Nesvat', company: 'Accessibility Program Manager at Vinted', talk: 'An elephant in the room: Accessible Mobile', abstract: 'Mobile devices are already the primary computing platform for much of the world. Jurij explains why mobile accessibility belongs in every product conversation and why WCAG still has a “W” in it.', linkedin: 'https://www.linkedin.com/in/jurij-nesvat/', picture: '/speakers/2025-jurij.jpg' },
+      { name: 'Artūrs Jānis Pētersons', company: 'Performance Projects Manager at TestDevLab', talk: 'Understanding Load Testing', abstract: 'Artūrs shows how approachable load testing can be. The talk covers methods, practical considerations, and personal lessons for planning and running useful load tests.', linkedin: 'https://www.linkedin.com/in/ajpetersons/', picture: '/speakers/2025-arturs.jpg' },
+      { name: 'Lukas Makaravičius', company: 'Test Automation Engineer at Proton', talk: 'Scalable Windows test automation - Myth or Reality?', abstract: 'Building reliable Windows E2E automation is surprisingly difficult. Lukas shares a five-year journey through frameworks and alternatives, and the hard-earned changes that made FlaUI automation remain stable after three years.', linkedin: 'https://www.linkedin.com/in/lukas-makaravicius/', picture: '/speakers/2025-lukas.jpg' }
+    ],
+    agenda: [
+      { time: '9:30', title: 'Registration' },
+      { time: '10:00', title: 'Introduction' },
+      { time: '10:10', title: 'Session 1', detail: 'Eimantas Norkūnas — ex Ministry • Vaidas Kavaliūnas — CUJO AI' },
+      { time: '11:30', title: 'Break' },
+      { time: '12:00', title: 'Session 2', detail: 'Artūrs Jānis Pētersons — TestDevLab • Raminta Zapolskė — Cognizant • Darius Nemeikšis — Hapimag' },
+      { time: '13:40', title: 'Lunch Break' },
+      { time: '14:50', title: 'Session 3', detail: 'Lukas Makaravičius — Proton • Justas Monkevičius — Nord Security • Asaf Korem — Wix' },
+      { time: '16:30', title: 'Break' },
+      { time: '17:00', title: 'Session 4', detail: 'Jurij Nesvat — Vinted' },
+      { time: '17:50', title: 'Thank you' },
+      { time: '18:00', title: 'Socializing' }
+    ]
+  },
+  '2026': {
+    date: 'May 28, 2026',
+    venue: 'Cyber City, Vilnius',
+    speakers: [
+      { name: 'Povilas Katkevičius', company: 'Nordcurrent', talk: 'Clarity when producing Play', abstract: 'After eight years of making games, Povilas argues that clarity is the job. When design, engineering, data, and business pull in different directions, teams must protect clarity to deliver the game.', picture: '/speakers/2026-povilas-katkevicius.jpg' },
+      { name: 'Jelena Černyšova', company: 'Cognizant', talk: '10 steps of project modernization', abstract: 'Modernizing a project is a long journey. Jelena shares where the journey started, which steps mattered most, and the challenges encountered along the way, showing how quality can guide modernization.', picture: '/speakers/2026-jelena.jpg' },
+      { name: 'Arailym Issayeva', company: 'Vinted', talk: 'Flaky Test Management', abstract: 'A practical session on identifying, understanding, and managing flaky tests so teams can reduce noise and maintain confidence in automated test results.', picture: '' },
+      { name: 'Povilas Motūza', company: 'FLO', talk: 'Quality at scale: how do we ship 1600+ experiments annually and trust the results', abstract: 'A user-centric product can have more than 100 live versions at once. Povilas explores the engineering rigor needed to ship 1,600+ annual experiments without compromising velocity or trust in results.', picture: '/speakers/2026-povilas-motuza.jpg' },
+      { name: 'Ramūnas Klimavičius', company: 'Kayak', talk: 'Quality Assistance in action at Kayak', abstract: 'Ramūnas explains how Kayak applies the Quality Assistance model, shares its quality strategy, and discusses test coverage measurement, quality metrics, AI adoption, exploratory testing, and shift-left and shift-right practices.', picture: '/speakers/2026-ramunas.jpg' },
+      { name: 'Ieva Rebeka Fabriciusa', company: 'TestDevLab', talk: 'Can you trust your AI notes? Scaling QA for AI in Communications', abstract: 'As AI transcriptions, captions, summaries, and translations become standard, traditional QA is not enough. Ieva explores scaling QA for AI features with standardized methods, LLM assistance, metrics, and LLM-as-a-judge techniques.', picture: '/speakers/2026-ieva.jpg' },
+      { name: 'Evaldas Sudvajus', company: 'CUJO AI', talk: 'Taming the Zoo: Building a Device Farm that a Company Actually Uses', abstract: 'What started as a need to test on real devices became a unified testing platform. Evaldas shares architecture lessons, internal buy-in, adoption challenges, and the reality of building tooling that teams actually want to use.', picture: '/speakers/2026-evaldas.jpg' },
+      { name: 'Tautvydas Ankėnas', company: 'Gritmind', talk: 'Testing AI with AI: Building a Custom Agentic Evaluation Framework', abstract: 'Building agentic applications is complex; keeping them consistent and accurate adds another level of difficulty. Tautvydas presents a custom agentic evaluation framework for testing AI systems.', picture: '/speakers/2026-tautvydas.jpg' },
+      { name: 'Lina Zubytė', company: 'Independent Quality Consultant', talk: 'A Fortune-teller Told Me: My Rollercoaster Ride Through Work, Life, and AI', abstract: 'A personal account of a rollercoaster journey through work and AI, told by an opinionated skeptic who experienced both genuine excitement and the inevitable highs and lows of change.', picture: '/speakers/2026-lina.jpg' }
+    ],
+    agenda: [
+      { time: '9:30', title: 'Registration' },
+      { time: '10:00', title: 'Introduction' },
+      { time: '10:15', title: 'Session 1', detail: 'Povilas Katkevičius — Nordcurrent • Jelena Černyšova — Cognizant' },
+      { time: '11:15', title: 'Break' },
+      { time: '11:45', title: 'Session 2', detail: 'Povilas Motūza — FLO • Arailym Issayeva — Vinted • Ramūnas Klimavičius — Kayak' },
+      { time: '13:15', title: 'Lunch Break' },
+      { time: '14:30', title: 'Session 3', detail: 'Ieva Fabriciusa — TestDevLab • Evaldas Sudvajus — CUJO AI • Tautvydas Ankėnas — Gritmind' },
+      { time: '16:00', title: 'Break' },
+      { time: '16:30', title: 'Session 4', detail: 'Lina Zubytė — Independent Quality Consultant' },
+      { time: '17:15', title: 'Socializing' }
+    ]
+  }
+};
+
+const edition = editions[year] ?? editions['2026'];
+const talkLinks = data.pastEditions.filter((talk) => talk.year === year);
+const photoAlbum = data.photoGallery.albums.find((album) => album.year === year);
+const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year === year);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QLTY PULSE {year} — Past Conference</title>
+  </head>
+  <body class="signal-theme signal-archive bg-[#08080A] text-zinc-100 antialiased selection:bg-emerald-400 selection:text-zinc-950">
+    <header class="signal-header">
+      <a class="signal-logo" href="/" aria-label="QLTY PULSE home" set:html={neonLogo}></a>
+      <a href="/" class="signal-header-cta">Main page <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="archive-hero">
+        <div class="archive-hero-copy">
+          <p class="archive-kicker"><span></span> PAST EDITION / {year}</p>
+          <h1>QLTY PULSE<br /><span>{year}</span></h1>
+          <p class="archive-intro">The conversations, ideas, and people that brought the Lithuanian software quality community together.</p>
+          <div class="archive-meta">
+            <span>{edition.date}</span>
+            <span>{edition.venue}</span>
+          </div>
+          {photoAlbum && (
+            <a href={photoAlbum.url} target="_blank" rel="noopener noreferrer" class="archive-cta">
+              Explore {photoAlbum.photoCount} photos <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+        <div class="archive-pulse" aria-hidden="true">
+          <div class="archive-orbit archive-orbit-one"></div>
+          <div class="archive-orbit archive-orbit-two"></div>
+          <div class="archive-core">{year.slice(-2)}</div>
+          <span class="archive-pulse-label">QUALITY / {year}</span>
+          <svg viewBox="0 0 640 120" preserveAspectRatio="none"><path d="M0 60H95l22-1 16-9 13 20 17-44 20 73 18-40h47l17-2 14-13 12 28 16-45 18 58 16-30h54l18-1 15-12 15 24 16-37 18 49 16-23h65" /></svg>
+        </div>
+      </section>
+
+      {yearHighlights.length > 0 && (
+        <section class="archive-section border-b border-zinc-800/70 py-16 sm:py-20">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Community memories</p>
+                <h2 class="mt-2 text-3xl font-bold text-white">Photos</h2>
+              </div>
+              {photoAlbum && (
+                <a href={photoAlbum.url} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-emerald-400 transition hover:text-emerald-300">
+                  Browse all {photoAlbum.photoCount} photos ↗
+                </a>
+              )}
+            </div>
+            <div class="mt-8 grid gap-5 sm:grid-cols-2">
+              {yearHighlights.map((photo) => (
+                <a href={photo.flickrUrl} target="_blank" rel="noopener noreferrer" class="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+                  <img src={photo.src} alt={photo.label} class="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.02]" loading="lazy" />
+                  <div class="flex items-center justify-between border-t border-zinc-800/80 px-4 py-3">
+                    <span class="text-sm text-zinc-300">{photo.label}</span>
+                    <span class="text-xs font-semibold text-emerald-400">Open photo ↗</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {edition.agenda.length > 0 && (
+        <section class="archive-section border-b border-zinc-800/70 py-16 sm:py-20">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Schedule</p>
+            <h2 class="mt-2 text-3xl font-bold text-white">Agenda</h2>
+            <div class="mt-8 space-y-3">
+              {edition.agenda.map((item) => (
+                <div class="flex flex-col gap-2 rounded-xl border border-zinc-800 bg-zinc-900/40 p-5 sm:flex-row sm:items-start">
+                  <time class="w-20 shrink-0 font-mono text-sm font-bold text-emerald-400">{item.time}</time>
+                  <div>
+                    <h3 class="font-bold text-white">{item.title}</h3>
+                    {item.detail && <p class="mt-1 text-sm text-zinc-400">{item.detail}</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section class="archive-section border-b border-zinc-800/70 py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Lineup</p>
+          <h2 class="mt-2 text-3xl font-bold text-white">Speakers</h2>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {edition.speakers.map((speaker) => (
+              <article class="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
+                {speaker.picture && (
+                  <div class="aspect-square w-full bg-zinc-950 p-3">
+                    <img src={speaker.picture} alt={speaker.name} class="h-full w-full object-contain object-center" loading="lazy" />
+                  </div>
+                )}
+                <div class="p-6">
+                  <div class="flex items-start justify-between gap-3">
+                    <h3 class="text-lg font-bold text-white">{speaker.name}</h3>
+                    {speaker.linkedin && (
+                      <a href={speaker.linkedin} target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-md border border-zinc-700 px-2 py-1 text-[10px] font-bold uppercase text-zinc-300 transition hover:border-emerald-400/60 hover:text-emerald-300" aria-label={`${speaker.name} on LinkedIn`}>
+                        LinkedIn ↗
+                      </a>
+                    )}
+                  </div>
+                  {speaker.company && <p class="mt-2 text-sm text-emerald-400">{speaker.company}</p>}
+                  <p class="mt-4 font-semibold leading-snug text-zinc-200">{speaker.talk}</p>
+                  {speaker.abstract && <p class="mt-3 text-sm leading-relaxed text-zinc-400">{speaker.abstract}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {talkLinks.length > 0 && (
+        <section class="archive-section py-16 sm:py-20">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Video archive</p>
+            <h2 class="mt-2 text-3xl font-bold text-white">Watch the talks</h2>
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {talkLinks.map((talk) => (
+                <a href={talk.url} target="_blank" rel="noopener noreferrer" class="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
+                  {talk.videoId && <img src={`https://i.ytimg.com/vi/${talk.videoId}/hqdefault.jpg`} alt="" class="aspect-video w-full object-cover opacity-90 transition group-hover:opacity-100" loading="lazy" />}
+                  <div class="p-5">
+                    <h3 class="font-bold leading-snug text-white group-hover:text-emerald-300">{talk.title}</h3>
+                    <p class="mt-2 text-sm text-zinc-400">{talk.speaker}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
+
+    <footer class="border-t border-zinc-800/80 py-10 text-center text-xs text-zinc-500">
+      © {new Date().getFullYear()} QLTY PULSE — Software Quality Community Conference in Lithuania.
+    </footer>
+  </body>
+</html>
+
+<style>
+  .archive-hero {
+    align-items: center;
+    background:
+      radial-gradient(ellipse at 76% 45%, #fa486615, transparent 34%),
+      linear-gradient(180deg, #121116 0%, #101015 100%);
+    border-bottom: 1px solid #ffffff1c;
+    display: grid;
+    gap: 5vw;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    min-height: 480px;
+    overflow: hidden;
+    padding: 58px max(8vw, 32px);
+  }
+
+  .archive-hero-copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .archive-kicker {
+    color: #ff8394;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+  }
+
+  .archive-kicker span {
+    animation: archive-blink 1.6s ease-in-out infinite;
+    background: #ff5b73;
+    border-radius: 50%;
+    display: inline-block;
+    height: 7px;
+    margin-right: 8px;
+    width: 7px;
+  }
+
+  .archive-hero h1 {
+    font-size: clamp(56px, 8vw, 100px);
+    letter-spacing: -.08em;
+    line-height: .85;
+    margin: 28px 0 20px;
+  }
+
+  .archive-hero h1 span {
+    color: #ff5b73;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .archive-intro {
+    color: #aaa7b0;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 440px;
+  }
+
+  .archive-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 21px;
+  }
+
+  .archive-meta span {
+    border: 1px solid #ffffff25;
+    border-radius: 3px;
+    color: #d3cfd6;
+    font-size: 11px;
+    padding: 8px 11px;
+  }
+
+  .archive-cta {
+    background: #ff5b73;
+    border-radius: 3px;
+    color: #111116;
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 24px;
+    padding: 13px 15px;
+    transition: background .2s, transform .2s;
+  }
+
+  .archive-cta span {
+    margin-left: 12px;
+  }
+
+  .archive-cta:hover {
+    background: #ff9a87;
+    transform: translateY(-2px);
+  }
+
+  .archive-pulse {
+    align-items: center;
+    display: flex;
+    height: 330px;
+    justify-content: center;
+    position: relative;
+  }
+
+  .archive-orbit {
+    animation: archive-orbit 19s linear infinite;
+    border: 1px solid #ff5b7345;
+    border-radius: 50%;
+    height: 220px;
+    position: absolute;
+    transform: rotate(-35deg) scaleY(.42);
+    width: min(340px, 88%);
+  }
+
+  .archive-orbit-two {
+    animation-direction: reverse;
+    border-color: #9880ff44;
+    height: 280px;
+    transform: rotate(65deg) scaleY(.42);
+    width: min(380px, 98%);
+  }
+
+  .archive-core {
+    align-items: center;
+    animation: archive-pulse 3s ease-in-out infinite;
+    background: radial-gradient(circle at 35% 30%, #ff8a87, #ff4569 60%, #9b255f);
+    border-radius: 50%;
+    box-shadow: 0 0 55px #ff456956, 0 0 110px #ff456925;
+    color: #171116;
+    display: flex;
+    font-family: Georgia, serif;
+    font-size: 68px;
+    font-weight: 700;
+    height: 140px;
+    justify-content: center;
+    letter-spacing: -.08em;
+    position: relative;
+    width: 140px;
+  }
+
+  .archive-pulse-label {
+    color: #aaa7b0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9px;
+    letter-spacing: .14em;
+    position: absolute;
+    right: 7%;
+    top: 10%;
+  }
+
+  .archive-pulse svg {
+    height: 85px;
+    left: -3%;
+    overflow: visible;
+    position: absolute;
+    top: 38%;
+    width: 106%;
+  }
+
+  .archive-pulse path {
+    animation: archive-wave 5s linear infinite;
+    fill: none;
+    stroke: #ff7180;
+    stroke-dasharray: 8 5;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .archive-section {
+    background: #0c0c0f;
+  }
+
+  .archive-section .group,
+  .archive-section article,
+  .archive-section .rounded-xl {
+    transition: border-color .25s, background-color .25s, transform .25s, box-shadow .25s;
+  }
+
+  .archive-section .group:hover,
+  .archive-section article:hover,
+  .archive-section .rounded-xl:hover {
+    border-color: #ff5b735c;
+    box-shadow: 0 12px 35px #0003;
+    transform: translateY(-3px);
+  }
+
+  .signal-archive footer {
+    border-color: #ffffff1c;
+  }
+
+  @keyframes archive-orbit {
+    to { rotate: 360deg; }
+  }
+
+  @keyframes archive-pulse {
+    50% { scale: 1.055; }
+  }
+
+  @keyframes archive-blink {
+    50% { opacity: .35; }
+  }
+
+  @keyframes archive-wave {
+    to { stroke-dashoffset: -52; }
+  }
+
+  @media (max-width: 760px) {
+    .archive-hero {
+      gap: 10px;
+      grid-template-columns: 1fr;
+      padding: 54px 7vw 26px;
+    }
+
+    .archive-pulse {
+      height: 260px;
+      margin: auto;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .archive-core {
+      height: 115px;
+      width: 115px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .archive-kicker span,
+    .archive-orbit,
+    .archive-core,
+    .archive-pulse path {
+      animation: none !important;
+    }
+  }
+</style>
