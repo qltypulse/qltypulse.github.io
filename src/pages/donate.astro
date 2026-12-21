@@ -38,7 +38,7 @@ const steps = [
     detail: 'Check that all information is correct. Click “Formuoti prašymą” and then “Pateikti” to submit the form.'
   }
 ];
-const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '#F4F2FF').replaceAll('#30b18f', '#FF5B73');
+const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '#F4F2FF');
 ---
 
 <!doctype html>
@@ -154,7 +154,7 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
 
   .donate-hero {
     background:
-      radial-gradient(ellipse at 80% 42%, #fa486615, transparent 33%),
+      radial-gradient(ellipse at 80% 42%, #30b18f15, transparent 33%),
       linear-gradient(180deg, #121116 0%, #101015 100%);
   }
 
@@ -170,7 +170,7 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
   }
 
   .donate-recipient:hover {
-    border-color: #ff5b735c;
+    border-color: #30b18f88;
     transform: translateY(-3px);
   }
 
@@ -181,13 +181,13 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
 
   .donate-step:hover {
     background-color: #171319;
-    border-color: #ff5b735c;
+    border-color: #30b18f88;
     box-shadow: 0 12px 35px #0003;
     transform: translateY(-3px);
   }
 
   .donate-step > div > span {
-    box-shadow: 0 0 18px #ff5b733c;
+    box-shadow: 0 0 18px #30b18f3c;
   }
 
   .donate-page main > section:not(.donate-hero) {

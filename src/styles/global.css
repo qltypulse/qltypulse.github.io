@@ -10,9 +10,9 @@
 }
 
 body.signal-theme {
-  --color-emerald-300: #ff9a87;
-  --color-emerald-400: #ff5b73;
-  --color-emerald-500: #ff4569;
+  --color-emerald-300: #79d6bd;
+  --color-emerald-400: #30b18f;
+  --color-emerald-500: #23896f;
 }
 
 .signal-header {
@@ -34,12 +34,12 @@ body.signal-theme {
   align-items: center;
   display: inline-flex;
   flex: 0 0 auto;
-  filter: drop-shadow(0 0 8px #ff5b7335);
+  filter: drop-shadow(0 0 8px #30b18f35);
   transition: filter .2s, transform .2s;
 }
 
 .signal-logo:hover {
-  filter: drop-shadow(0 0 11px #ff5b7375);
+  filter: drop-shadow(0 0 11px #30b18f75);
   transform: translateY(-2px);
 }
 
@@ -61,13 +61,13 @@ body.signal-theme {
 }
 
 .signal-header-cta span {
-  color: #ff5b73;
+  color: #30b18f;
   margin-left: 9px;
 }
 
 .signal-header-cta:hover {
-  background: #ff5b73;
-  border-color: #ff5b73;
+  background: #30b18f;
+  border-color: #30b18f;
   color: #111116;
 }
 

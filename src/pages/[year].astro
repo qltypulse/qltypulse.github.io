@@ -8,7 +8,7 @@ export function getStaticPaths() {
 }
 
 const { year } = Astro.params;
-const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '#F4F2FF').replaceAll('#30b18f', '#FF5B73');
+const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '#F4F2FF');
 
 const editions = {
   '2024': {
@@ -248,7 +248,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
   .archive-hero {
     align-items: center;
     background:
-      radial-gradient(ellipse at 76% 45%, #fa486615, transparent 34%),
+      radial-gradient(ellipse at 76% 45%, #30b18f15, transparent 34%),
       linear-gradient(180deg, #121116 0%, #101015 100%);
     border-bottom: 1px solid #ffffff1c;
     display: grid;
@@ -265,7 +265,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
   }
 
   .archive-kicker {
-    color: #ff8394;
+    color: #79d6bd;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10px;
     letter-spacing: .14em;
@@ -273,7 +273,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
 
   .archive-kicker span {
     animation: archive-blink 1.6s ease-in-out infinite;
-    background: #ff5b73;
+    background: #30b18f;
     border-radius: 50%;
     display: inline-block;
     height: 7px;
@@ -289,7 +289,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
   }
 
   .archive-hero h1 span {
-    color: #ff5b73;
+    color: #30b18f;
     font-family: Georgia, serif;
     font-style: italic;
     font-weight: 400;
@@ -318,7 +318,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
   }
 
   .archive-cta {
-    background: #ff5b73;
+    background: #30b18f;
     border-radius: 3px;
     color: #111116;
     display: inline-flex;
@@ -334,7 +334,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
   }
 
   .archive-cta:hover {
-    background: #ff9a87;
+    background: #79d6bd;
     transform: translateY(-2px);
   }
 
@@ -348,7 +348,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
 
   .archive-orbit {
     animation: archive-orbit 19s linear infinite;
-    border: 1px solid #ff5b7345;
+    border: 1px solid #30b18f66;
     border-radius: 50%;
     height: 220px;
     position: absolute;
@@ -358,7 +358,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
 
   .archive-orbit-two {
     animation-direction: reverse;
-    border-color: #9880ff44;
+    border-color: #79d6bd66;
     height: 280px;
     transform: rotate(65deg) scaleY(.42);
     width: min(380px, 98%);
@@ -367,9 +367,9 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
   .archive-core {
     align-items: center;
     animation: archive-pulse 3s ease-in-out infinite;
-    background: radial-gradient(circle at 35% 30%, #ff8a87, #ff4569 60%, #9b255f);
+    background: radial-gradient(circle at 35% 30%, #79d6bd, #30b18f 60%, #1d6454);
     border-radius: 50%;
-    box-shadow: 0 0 55px #ff456956, 0 0 110px #ff456925;
+    box-shadow: 0 0 55px #30b18f56, 0 0 110px #30b18f25;
     color: #171116;
     display: flex;
     font-family: Georgia, serif;
@@ -404,7 +404,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
   .archive-pulse path {
     animation: archive-wave 5s linear infinite;
     fill: none;
-    stroke: #ff7180;
+    stroke: #79d6bd;
     stroke-dasharray: 8 5;
     stroke-width: 2;
     vector-effect: non-scaling-stroke;
@@ -423,7 +423,7 @@ const yearHighlights = data.photoGallery.highlights.filter((photo) => photo.year
   .archive-section .group:hover,
   .archive-section article:hover,
   .archive-section .rounded-xl:hover {
-    border-color: #ff5b735c;
+    border-color: #30b18f88;
     box-shadow: 0 12px 35px #0003;
     transform: translateY(-3px);
   }

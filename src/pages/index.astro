@@ -5,7 +5,8 @@ import logoSvg from '../logos/qltypulse.svg?raw';
 
 const { event, agenda, partners, photoGallery, pastEditions, faq } = data;
 const photoCount = photoGallery.albums.reduce((count, album) => count + album.photoCount, 0);
-const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '#F4F2FF').replaceAll('#30b18f', '#FF5B73');
+const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
+const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
 ---
 
 <!doctype html>
@@ -17,6 +18,27 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
     <meta name="description" content={event.visionText} />
   </head>
   <body class="signal-theme signal-site bg-[#08080A] text-zinc-100 antialiased selection:bg-emerald-400 selection:text-zinc-950">
+    <div class="pixel-bug" aria-hidden="true">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="5" y="1" width="1" height="2" fill="#30b18f" />
+        <rect x="10" y="1" width="1" height="2" fill="#30b18f" />
+        <rect x="4" y="3" width="2" height="1" fill="#2f2b79" />
+        <rect x="10" y="3" width="2" height="1" fill="#2f2b79" />
+        <rect x="6" y="3" width="4" height="2" fill="#79d6bd" />
+        <rect x="4" y="5" width="8" height="6" fill="#30b18f" />
+        <rect x="6" y="5" width="2" height="2" fill="#2f2b79" />
+        <rect x="10" y="5" width="2" height="2" fill="#2f2b79" />
+        <rect x="8" y="7" width="2" height="2" fill="#b5f0e2" />
+        <rect x="2" y="6" width="2" height="1" fill="#30b18f" />
+        <rect x="12" y="6" width="2" height="1" fill="#30b18f" />
+        <rect x="1" y="8" width="3" height="1" fill="#30b18f" />
+        <rect x="12" y="8" width="3" height="1" fill="#30b18f" />
+        <rect x="5" y="11" width="2" height="2" fill="#2f2b79" />
+        <rect x="9" y="11" width="2" height="2" fill="#2f2b79" />
+        <rect x="3" y="13" width="3" height="1" fill="#30b18f" />
+        <rect x="10" y="13" width="3" height="1" fill="#30b18f" />
+      </svg>
+    </div>
     <header class="signal-header">
       <a class="signal-logo" href="/" aria-label="QLTY PULSE home" set:html={neonLogo}></a>
       <nav class="signal-nav" aria-label="Main navigation">
@@ -35,7 +57,10 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
       <section class="signal-hero">
         <div class="signal-copy">
           <p class="signal-status"><span></span> QUALITY IS ALWAYS IN MOTION</p>
-          <h1>Feel the<br /><span>pulse.</span></h1>
+          <h1>Feel the <span>pulse.</span></h1>
+          <svg class="pulse-wave" viewBox="0 0 640 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 60H95l22-1 16-9 13 20 17-44 20 73 18-40h47l17-2 14-13 12 28 16-45 18 58 16-30h54l18-1 15-12 15 24 16-37 18 49 16-23h65" />
+          </svg>
           <p>{event.visionText}</p>
           <div class="signal-actions">
             <a class="signal-button" href="#past-editions">Discover the archive <span aria-hidden="true">↗</span></a>
@@ -47,12 +72,11 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
           <div class="pulse-orbit orbit-one"></div>
           <div class="pulse-orbit orbit-two"></div>
           <div class="pulse-orbit orbit-three"></div>
-          <div class="pulse-core">Q<span>·</span></div>
+          <div class="pulse-logo-float">
+            <div class="pulse-logo-card" set:html={brandLogo}></div>
+          </div>
           <span class="pulse-tag tag-top">QUALITY / 01</span>
           <span class="pulse-tag tag-bottom">COMMUNITY /∞</span>
-          <svg class="pulse-wave" viewBox="0 0 640 120" preserveAspectRatio="none">
-            <path d="M0 60H95l22-1 16-9 13 20 17-44 20 73 18-40h47l17-2 14-13 12 28 16-45 18 58 16-30h54l18-1 15-12 15 24 16-37 18 49 16-23h65" />
-          </svg>
         </div>
       </section>
 
@@ -566,6 +590,54 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
         modal?.classList.add('hidden');
         modal?.classList.remove('flex');
       });
+
+      const pixelBug = document.querySelector('.pixel-bug');
+      const pulseArt = document.querySelector('.pulse-art');
+      const pulseLogo = pulseArt?.querySelector<HTMLElement>('.pulse-logo-card');
+      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (pulseArt && pulseLogo && supportsHover && !prefersReducedMotion) {
+        pulseArt.addEventListener('pointermove', (event) => {
+          if (event.pointerType !== 'mouse') return;
+          const bounds = pulseArt.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+          pulseLogo.style.setProperty('--pointer-tilt-x', `${-y * 18}deg`);
+          pulseLogo.style.setProperty('--pointer-tilt-y', `${x * 24}deg`);
+        }, { passive: true });
+        pulseArt.addEventListener('pointerleave', () => {
+          pulseLogo.style.setProperty('--pointer-tilt-x', '0deg');
+          pulseLogo.style.setProperty('--pointer-tilt-y', '0deg');
+        });
+      }
+
+      if (pixelBug && supportsHover && !prefersReducedMotion) {
+        let x = -40;
+        let y = -40;
+        let targetX = -40;
+        let targetY = -40;
+        let animationFrame = 0;
+
+        const followCursor = () => {
+          x += (targetX - x) * 0.2;
+          y += (targetY - y) * 0.2;
+          (pixelBug as HTMLElement).style.transform = `translate3d(${x}px, ${y}px, 0)`;
+          if (Math.abs(targetX - x) > 0.1 || Math.abs(targetY - y) > 0.1) {
+            animationFrame = requestAnimationFrame(followCursor);
+          } else {
+            animationFrame = 0;
+          }
+        };
+
+        document.addEventListener('pointermove', (event) => {
+          if (event.pointerType !== 'mouse') return;
+          targetX = event.clientX + 14;
+          targetY = event.clientY + 14;
+          pixelBug.classList.add('is-visible');
+          if (!animationFrame) animationFrame = requestAnimationFrame(followCursor);
+        }, { passive: true });
+        document.documentElement.addEventListener('pointerleave', () => pixelBug.classList.remove('is-visible'));
+      }
     </script>
   </body>
 </html>
@@ -598,30 +670,36 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
 
   .signal-nav a:hover,
   .signal-secondary:hover {
-    color: #ff5b73;
+    color: #30b18f;
   }
 
   .signal-hero {
-    align-items: center;
     background:
-      radial-gradient(ellipse at 76% 45%, #fa486615, transparent 34%),
-      linear-gradient(180deg, #121116 0%, #101015 100%);
+      linear-gradient(90deg, #08080af2 0%, #08080acc 43%, #08080a70 100%),
+      url('/gallery/highlight-2026-1.jpg') center 46% / cover no-repeat;
     border-bottom: 1px solid #ffffff1c;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
     margin: 0 auto;
-    min-height: min(680px, calc(100vh - 78px));
+    min-height: calc(100vh - 78px);
+    min-height: calc(100svh - 78px);
     overflow: hidden;
-    padding: 62px max(8vw, 32px);
+    position: relative;
   }
 
   .signal-copy {
+    grid-row: 2;
+    max-width: 760px;
+    padding: 0 0 clamp(24px, 4vh, 48px);
     position: relative;
-    z-index: 1;
+    text-align: center;
+    width: min(88vw, 760px);
+    justify-self: center;
+    z-index: 2;
   }
 
   .signal-status {
-    color: #ff8394;
+    color: #79d6bd;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10px;
     letter-spacing: .12em;
@@ -630,7 +708,7 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
 
   .signal-status > span {
     animation: signal-blink 1.6s ease-in-out infinite;
-    background: #ff5b73;
+    background: #30b18f;
     border-radius: 50%;
     display: inline-block;
     height: 7px;
@@ -639,14 +717,16 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
   }
 
   .signal-copy h1 {
-    font-size: clamp(76px, 10.3vw, 132px);
+    font-size: clamp(44px, 5.5vw, 72px);
     letter-spacing: -.09em;
-    line-height: .78;
-    margin: 31px 0 27px;
+    line-height: .95;
+    margin: 12px 0;
+    position: relative;
+    z-index: 1;
   }
 
   .signal-copy h1 span {
-    color: #ff5b73;
+    color: #30b18f;
     font-family: Georgia, serif;
     font-style: italic;
     font-weight: 400;
@@ -654,21 +734,23 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
 
   .signal-copy > p:not(.signal-status, .signal-meta) {
     color: #aaa7b0;
-    font-size: 14px;
-    line-height: 1.8;
-    max-width: 470px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 560px;
   }
 
   .signal-actions {
     align-items: center;
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 22px;
-    margin-top: 29px;
+    margin-top: 18px;
   }
 
   .signal-button {
-    background: #ff5b73;
+    background: #30b18f;
     border-radius: 3px;
     color: #111116;
     display: inline-flex;
@@ -683,7 +765,7 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
   }
 
   .signal-button:hover {
-    background: #ff9a87;
+    background: #79d6bd;
     transform: translateY(-2px);
   }
 
@@ -694,7 +776,7 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
   }
 
   .signal-secondary span {
-    color: #ff5b73;
+    color: #30b18f;
     margin-left: 6px;
   }
 
@@ -703,65 +785,84 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10px;
     letter-spacing: .08em;
-    margin-top: 26px;
+    margin: 12px 0 0;
   }
 
   .signal-meta b {
-    color: #ff5b73;
+    color: #30b18f;
     margin: 0 5px;
   }
 
   .pulse-art {
     align-items: center;
+    box-sizing: border-box;
     display: flex;
-    height: 390px;
+    grid-row: 1;
     justify-content: center;
+    min-height: 0;
+    padding-top: 24px;
     position: relative;
+    width: 100%;
+    perspective: 1000px;
+    transform-style: preserve-3d;
   }
 
   .pulse-orbit {
     animation: orbit 18s linear infinite;
-    border: 1px solid #ff5b733c;
+    border: 1px solid #30b18f88;
     border-radius: 50%;
-    height: 240px;
+    height: min(58vh, 540px);
     position: absolute;
-    transform: rotate(-30deg) scaleY(.42);
-    width: min(360px, 82%);
+    transform: rotateX(62deg) rotateY(-18deg) scaleY(.72) translateZ(-35px);
+    width: min(90vw, 1240px);
   }
 
   .orbit-two {
     animation-direction: reverse;
-    height: 280px;
-    transform: rotate(38deg) scaleY(.5);
-    width: min(390px, 88%);
+    height: min(64vh, 600px);
+    border-color: #79d6bd88;
+    transform: rotateX(68deg) rotateY(48deg) scaleY(.72) translateZ(20px);
+    width: min(96vw, 1320px);
   }
 
   .orbit-three {
     animation-duration: 27s;
-    border-color: #9880ff44;
-    height: 320px;
-    transform: rotate(90deg) scaleY(.38);
-    width: min(420px, 94%);
+    border-color: #30b18f55;
+    height: min(72vh, 660px);
+    transform: rotateX(15deg) rotateY(70deg) scaleY(.72) translateZ(-10px);
+    width: min(100vw, 1400px);
   }
 
-  .pulse-core {
+  .pulse-logo-card {
     align-items: center;
-    animation: core-pulse 3s ease-in-out infinite;
-    background: radial-gradient(circle at 35% 30%, #ff8a87, #ff4569 60%, #9b255f);
-    border-radius: 50%;
-    box-shadow: 0 0 60px #ff456963, 0 0 120px #ff456923;
-    color: #171116;
+    background: linear-gradient(145deg, #fbfaff, #e1fbf3);
+    border: 1px solid #ffffffd9;
+    border-radius: 12px;
+    box-shadow: 0 15px 0 #23896f, 0 26px 70px #0009, 0 0 70px #30b18f55;
     display: flex;
-    font-size: 72px;
-    font-weight: 900;
-    height: 150px;
     justify-content: center;
-    letter-spacing: -.12em;
-    width: 150px;
+    padding: clamp(18px, 3vw, 42px);
+    position: relative;
+    transform:
+      rotateX(calc(10deg + var(--pointer-tilt-x, 0deg)))
+      rotateY(calc(-15deg + var(--pointer-tilt-y, 0deg)))
+      translateZ(35px);
+    transition: transform 140ms ease-out;
+    transform-style: preserve-3d;
+    width: min(78vw, 960px, calc((100svh - 400px) * 2.1));
   }
 
-  .pulse-core span {
-    color: #fff;
+  .pulse-logo-float {
+    animation: brand-float 6s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+
+  .pulse-logo-card :global(svg) {
+    display: block;
+    height: auto;
+    position: relative;
+    transform: translateZ(8px);
+    width: 100%;
   }
 
   .pulse-tag {
@@ -783,18 +884,19 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
   }
 
   .pulse-wave {
-    height: 100px;
-    left: -3%;
+    height: 68px;
+    left: -5%;
     overflow: visible;
     position: absolute;
-    top: 37%;
-    width: 106%;
+    top: 26px;
+    width: 110%;
+    z-index: 2;
   }
 
   .pulse-wave path {
     animation: wave-shift 5s linear infinite;
     fill: none;
-    stroke: #ff7180;
+    stroke: #79d6bd;
     stroke-dasharray: 8 5;
     stroke-width: 2;
     vector-effect: non-scaling-stroke;
@@ -831,7 +933,7 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
   }
 
   .signal-stats strong {
-    color: #ff5b73;
+    color: #30b18f;
     font-size: 28px;
     letter-spacing: -.06em;
   }
@@ -855,7 +957,7 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
   }
 
   .signal-stats > a span {
-    color: #ff5b73;
+    color: #30b18f;
     font-size: 13px;
     margin-left: 5px;
   }
@@ -885,7 +987,7 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
   .signal-site #gallery a:hover,
   .signal-site #register > div > div:hover,
   .signal-site details:hover {
-    border-color: #ff5b735c;
+    border-color: #30b18f88;
     box-shadow: 0 12px 35px #0003;
     transform: translateY(-3px);
   }
@@ -914,6 +1016,40 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
     50% { scale: 1.055; }
   }
 
+  @keyframes brand-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .pixel-bug {
+    height: 36px;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    transform: translate3d(-40px, -40px, 0);
+    transition: opacity .16s ease;
+    width: 36px;
+    will-change: transform;
+    z-index: 100;
+  }
+
+  .pixel-bug.is-visible {
+    opacity: 1;
+  }
+
+  .pixel-bug svg {
+    animation: bug-bob .7s steps(2, end) infinite;
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+
+  @keyframes bug-bob {
+    50% { transform: translateY(-2px); }
+  }
+
   @keyframes signal-blink {
     50% { opacity: .35; }
   }
@@ -937,10 +1073,6 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
       font-size: 10px;
     }
 
-    .signal-hero {
-      padding-left: 6vw;
-      padding-right: 6vw;
-    }
   }
 
   @media (max-width: 760px) {
@@ -967,26 +1099,27 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
       display: none;
     }
 
-    .signal-hero {
-      grid-template-columns: 1fr;
-      min-height: auto;
-      padding: 72px 7vw 26px;
+    .signal-copy {
+      width: 86vw;
+      padding-bottom: 28px;
     }
 
     .signal-copy h1 {
-      font-size: clamp(76px, 18vw, 112px);
+      font-size: clamp(42px, 12vw, 64px);
+    }
+
+    .pulse-wave {
+      height: 52px;
+      top: 22px;
     }
 
     .pulse-art {
-      height: 300px;
-      margin: 18px auto 0;
-      max-width: 520px;
-      width: 100%;
+      min-height: 0;
     }
 
-    .pulse-core {
-      height: 120px;
-      width: 120px;
+    .pulse-logo-card {
+      padding: 12px;
+      width: min(86vw, 540px, calc((100svh - 380px) * 2.1));
     }
 
     .signal-stats {
@@ -1019,17 +1152,16 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
     }
 
     .signal-hero {
-      padding-top: 56px;
+      min-height: calc(100vh - 92px);
+      min-height: calc(100svh - 92px);
     }
 
     .signal-copy h1 {
-      font-size: 76px;
+      font-size: clamp(42px, 13vw, 54px);
     }
 
     .signal-actions {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .signal-stats {
@@ -1047,10 +1179,15 @@ const neonLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '').replaceAll('#2f2b79', '
     }
 
     .pulse-orbit,
-    .pulse-core,
+    .pulse-logo-float,
     .pulse-wave path,
-    .signal-status > span {
+    .signal-status > span,
+    .pixel-bug svg {
       animation: none !important;
+    }
+
+    .pixel-bug {
+      display: none;
     }
 
     :global(body.motion-ready) .reveal {
