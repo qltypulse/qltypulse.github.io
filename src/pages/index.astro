@@ -6,7 +6,6 @@ import logoSvg from '../logos/qltypulse.svg?raw';
 const { event, agenda, partners, photoGallery, pastEditions, faq } = data;
 const photoCount = photoGallery.albums.reduce((count, album) => count + album.photoCount, 0);
 const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
-const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
 ---
 
 <!doctype html>
@@ -40,7 +39,7 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
       </svg>
     </div>
     <header class="signal-header">
-      <a class="signal-logo" href="/" aria-label="QLTY PULSE home" set:html={neonLogo}></a>
+      <a class="signal-logo" href="/" aria-label="QLTY PULSE home" set:html={brandLogo}></a>
       <nav class="signal-nav" aria-label="Main navigation">
         <a href="#vision">The event</a>
         <a href="#agenda">Agenda</a>
@@ -69,14 +68,9 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
           <p class="signal-meta">{event.city.toUpperCase()} <b>·</b> {event.edition.toUpperCase()}</p>
         </div>
         <div class="pulse-art" aria-hidden="true">
-          <div class="pulse-orbit orbit-one"></div>
-          <div class="pulse-orbit orbit-two"></div>
-          <div class="pulse-orbit orbit-three"></div>
-          <div class="pulse-logo-float">
-            <div class="pulse-logo-card" set:html={brandLogo}></div>
+          <div class="pulse-hero-logo">
+            <div class="pulse-logo-svg" set:html={brandLogo}></div>
           </div>
-          <span class="pulse-tag tag-top">QUALITY / 01</span>
-          <span class="pulse-tag tag-bottom">COMMUNITY /∞</span>
         </div>
       </section>
 
@@ -592,22 +586,24 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
       });
 
       const pixelBug = document.querySelector('.pixel-bug');
-      const pulseArt = document.querySelector('.pulse-art');
-      const pulseLogo = pulseArt?.querySelector<HTMLElement>('.pulse-logo-card');
+      const hero = document.querySelector('.signal-hero');
       const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (pulseArt && pulseLogo && supportsHover && !prefersReducedMotion) {
-        pulseArt.addEventListener('pointermove', (event) => {
+
+      // Cursor-reactive hero tilt, ported from the original qlty-pulse.com hero:
+      // the hero content layers tilt in 3D with the cursor anywhere over the hero.
+      if (hero && supportsHover && !prefersReducedMotion) {
+        hero.addEventListener('pointermove', (event) => {
           if (event.pointerType !== 'mouse') return;
-          const bounds = pulseArt.getBoundingClientRect();
+          const bounds = hero.getBoundingClientRect();
           const x = (event.clientX - bounds.left) / bounds.width - 0.5;
           const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-          pulseLogo.style.setProperty('--pointer-tilt-x', `${-y * 18}deg`);
-          pulseLogo.style.setProperty('--pointer-tilt-y', `${x * 24}deg`);
+          hero.style.setProperty('--cursor-tilt-x', `${-y * 16}deg`);
+          hero.style.setProperty('--cursor-tilt-y', `${x * 20}deg`);
         }, { passive: true });
-        pulseArt.addEventListener('pointerleave', () => {
-          pulseLogo.style.setProperty('--pointer-tilt-x', '0deg');
-          pulseLogo.style.setProperty('--pointer-tilt-y', '0deg');
+        hero.addEventListener('pointerleave', () => {
+          hero.style.setProperty('--cursor-tilt-x', '0deg');
+          hero.style.setProperty('--cursor-tilt-y', '0deg');
         });
       }
 
@@ -674,8 +670,11 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
   }
 
   .signal-hero {
+    /* Conference photo under the original deployed hero's directional
+       scrim (near-black left, opening to the right on qltypulse.github.io);
+       the colour-blob gradient was removed so the white logo carries the hero */
     background:
-      linear-gradient(90deg, #08080af2 0%, #08080acc 43%, #08080a70 100%),
+      linear-gradient(90deg, rgba(8, 8, 10, .95), rgba(8, 8, 10, .8) 43%, rgba(8, 8, 10, .44)),
       url('/gallery/highlight-2026-1.jpg') center 46% / cover no-repeat;
     border-bottom: 1px solid #ffffff1c;
     display: grid;
@@ -685,6 +684,13 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
     min-height: calc(100svh - 78px);
     overflow: hidden;
     position: relative;
+  }
+
+  /* Cursor-reactive tilt, same recipe as the original qlty-pulse.com hero */
+  .signal-hero > .pulse-art,
+  .signal-hero > .signal-copy {
+    transition: transform 300ms ease-out;
+    transform: perspective(500px) rotateX(var(--cursor-tilt-x, 0deg)) rotateY(var(--cursor-tilt-y, 0deg));
   }
 
   .signal-copy {
@@ -807,80 +813,54 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
     transform-style: preserve-3d;
   }
 
-  .pulse-orbit {
-    animation: orbit 18s linear infinite;
-    border: 1px solid #30b18f88;
-    border-radius: 50%;
-    height: min(58vh, 540px);
-    position: absolute;
-    transform: rotateX(62deg) rotateY(-18deg) scaleY(.72) translateZ(-35px);
-    width: min(90vw, 1240px);
-  }
-
-  .orbit-two {
-    animation-direction: reverse;
-    height: min(64vh, 600px);
-    border-color: #79d6bd88;
-    transform: rotateX(68deg) rotateY(48deg) scaleY(.72) translateZ(20px);
-    width: min(96vw, 1320px);
-  }
-
-  .orbit-three {
-    animation-duration: 27s;
-    border-color: #30b18f55;
-    height: min(72vh, 660px);
-    transform: rotateX(15deg) rotateY(70deg) scaleY(.72) translateZ(-10px);
-    width: min(100vw, 1400px);
-  }
-
-  .pulse-logo-card {
-    align-items: center;
-    background: linear-gradient(145deg, #fbfaff, #e1fbf3);
-    border: 1px solid #ffffffd9;
-    border-radius: 12px;
-    box-shadow: 0 15px 0 #23896f, 0 26px 70px #0009, 0 0 70px #30b18f55;
-    display: flex;
-    justify-content: center;
-    padding: clamp(18px, 3vw, 42px);
+  /* The original hero logo: full-width brand SVG, no card or orbit around it */
+  .pulse-hero-logo {
     position: relative;
-    transform:
-      rotateX(calc(10deg + var(--pointer-tilt-x, 0deg)))
-      rotateY(calc(-15deg + var(--pointer-tilt-y, 0deg)))
-      translateZ(35px);
-    transition: transform 140ms ease-out;
-    transform-style: preserve-3d;
-    width: min(78vw, 960px, calc((100svh - 400px) * 2.1));
+    width: min(92vw, 1000px);
   }
 
-  .pulse-logo-float {
-    animation: brand-float 6s ease-in-out infinite;
-    transform-style: preserve-3d;
-  }
-
-  .pulse-logo-card :global(svg) {
+  .pulse-hero-logo :global(svg) {
+    /* the mark scales past the viewBox on each thump; clip would crop it */
     display: block;
+    /* dark halo (contact + ambient) so the white shapes stay legible where
+       the photo brightens; wide blurs read as a shadow, tight ones just
+       look like anti-aliasing */
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .8)) drop-shadow(0 16px 48px rgba(0, 0, 0, .65));
     height: auto;
+    overflow: visible;
     position: relative;
-    transform: translateZ(8px);
     width: 100%;
+    z-index: 1;
   }
 
-  .pulse-tag {
-    color: #aaa7b0;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 9px;
-    letter-spacing: .15em;
-    position: absolute;
+  /* Heartbeat: the mark (first two SVG paths) thumps at ~60 bpm */
+  .pulse-hero-logo :global(.mark) {
+    animation: logo-heartbeat 1s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
   }
 
-  .tag-top {
-    right: 12%;
-    top: 12%;
+  .pulse-hero-logo :global(.mark-pulse) {
+    animation: logo-glow 1s ease-in-out infinite;
   }
 
-  .tag-bottom {
-    bottom: 12%;
-    left: 7%;
+  /* Logo-shaped ripple: three white contour copies of the mark (in the SVG)
+     released on every lub, on the same 1s cycle as the heartbeat, chasing
+     each other outwards like a wave train */
+  .pulse-hero-logo :global(.ripple-shape) {
+    animation: logo-ripple 1s linear infinite;
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+
+  .pulse-hero-logo :global(.ripple-two) {
+    --ripple-peak: .6;
+    animation-delay: .12s;
+  }
+
+  .pulse-hero-logo :global(.ripple-three) {
+    --ripple-peak: .35;
+    animation-delay: .24s;
   }
 
   .pulse-wave {
@@ -1008,17 +988,8 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
     transform: translateY(0);
   }
 
-  @keyframes orbit {
-    to { rotate: 360deg; }
-  }
-
   @keyframes core-pulse {
     50% { scale: 1.055; }
-  }
-
-  @keyframes brand-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
   }
 
   .pixel-bug {
@@ -1056,6 +1027,47 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
 
   @keyframes wave-shift {
     to { stroke-dashoffset: -52; }
+  }
+
+  /* human resting rate: sharp lub at 50ms, softer dub at 170ms, then diastole */
+  @keyframes logo-heartbeat {
+    0% { transform: scale(1); }
+    5% { transform: scale(1.055); }
+    11% { transform: scale(.988); }
+    17% { transform: scale(1.028); }
+    25%, 100% { transform: scale(1); }
+  }
+
+  @keyframes logo-glow {
+    0%, 30%, 100% { filter: drop-shadow(0 0 0 rgba(48, 177, 143, 0)); }
+    6% { filter: drop-shadow(0 0 9px rgba(48, 177, 143, .8)); }
+    16% { filter: drop-shadow(0 0 5px rgba(48, 177, 143, .5)); }
+    24% { filter: drop-shadow(0 0 1px rgba(48, 177, 143, .2)); }
+  }
+
+  /* one wave train per heartbeat, first contour on the lub (4% = 40ms);
+     decelerating expansion with the fade tracking it */
+  @keyframes logo-ripple {
+    0% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    4% {
+      opacity: var(--ripple-peak, .9);
+      transform: scale(1.01);
+    }
+    25% {
+      opacity: calc(var(--ripple-peak, .9) * .6);
+      transform: scale(1.07);
+    }
+    55% {
+      opacity: 0;
+      transform: scale(1.16);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.22);
+    }
   }
 
   @media (max-width: 1040px) {
@@ -1117,11 +1129,6 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
       min-height: 0;
     }
 
-    .pulse-logo-card {
-      padding: 12px;
-      width: min(86vw, 540px, calc((100svh - 380px) * 2.1));
-    }
-
     .signal-stats {
       gap: 18px 0;
       grid-template-columns: 1fr 1fr;
@@ -1178,11 +1185,12 @@ const neonLogo = brandLogo.replaceAll('#2f2b79', '#F4F2FF');
       scroll-behavior: auto;
     }
 
-    .pulse-orbit,
-    .pulse-logo-float,
     .pulse-wave path,
     .signal-status > span,
-    .pixel-bug svg {
+    .pixel-bug svg,
+    .pulse-hero-logo :global(.mark),
+    .pulse-hero-logo :global(.mark-pulse),
+    .pulse-hero-logo :global(.ripple-shape) {
       animation: none !important;
     }
 
