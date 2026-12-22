@@ -3,13 +3,13 @@
     "name": "QLTY PULSE",
     "edition": "2026 / Community Edition",
     "tagline": "Gauging the pulse of software quality engineering in Lithuania.",
-    "visionTitle": "Our vision to QLTY PULSE Conference",
+    "visionTitle": "Our vision for the QLTY PULSE conference",
     "visionText": "QLTY PULSE is a free-of-charge software quality conference for the Lithuanian IT community. Our mission is to gauge the pulse of software quality engineering practices within our community and unlock its potential.",
     "city": "Lithuania",
     "venue": {},
     "youtubeChannel": "https://www.youtube.com/@QLTYPULSE",
     "flickrAlbumsUrl": "https://www.flickr.com/photos/201574221@N03/albums/with/72177720320957301",
-    "registrationStatus": "Waitlist & Next Edition Updates Open"
+    "registrationStatus": "Registration opens soon"
   },
   "agenda": [
   ],
@@ -20,7 +20,7 @@
     "albums": [
       {
         "year": "2026",
-        "title": "QLTY Pulse 2026",
+        "title": "QLTY PULSE 2026",
         "photoCount": 93,
         "url": "https://www.flickr.com/photos/201574221@N03/albums/72177720334009552",
         "coverImage": "/gallery/highlight-2026-1.jpg",
@@ -28,7 +28,7 @@
       },
       {
         "year": "2025",
-        "title": "QLTY Pulse 2025",
+        "title": "QLTY PULSE 2025",
         "photoCount": 123,
         "url": "https://www.flickr.com/photos/201574221@N03/albums/72177720326661719",
         "coverImage": "/gallery/highlight-2025-1.jpg",
@@ -36,7 +36,7 @@
       },
       {
         "year": "2024",
-        "title": "QLTY Pulse 2024",
+        "title": "QLTY PULSE 2024",
         "photoCount": 93,
         "url": "https://www.flickr.com/photos/201574221@N03/albums/72177720320957301",
         "coverImage": "/gallery/highlight-2024-1.jpg",
@@ -65,7 +65,7 @@
       {
         "src": "/gallery/highlight-2024-1.jpg",
         "year": "2024",
-        "label": "First Edition Crowd — QLTY Pulse 2024",
+        "label": "First Edition Crowd - QLTY PULSE 2024",
         "flickrUrl": "https://www.flickr.com/photos/201574221@N03/54049833105/in/album-72177720320957301"
       }
     ]
@@ -220,11 +220,11 @@
     },
     {
       "question": "How can my company sponsor QLTY PULSE?",
-      "answer": "Use the Partner inquiry form on this page to reach out to the organizing team. Sponsors help keep tickets free and cover venue, catering, and video recording costs."
+      "answer": "Open the sponsorship deck from the Join us section and reach out to the organizing team. Sponsors help keep tickets free and cover venue, catering, and video recording costs."
     },
     {
       "question": "Can I attend the conference as a speaker?",
-      "answer": "Have a topic to present that you think would suit our audience? Apply to our call for papers and try your chance of becoming one!"
+      "answer": "Have a topic to present that you think would suit our audience? Submit through our call for papers and give yourself a chance to take the stage!"
     }
   ]
 }

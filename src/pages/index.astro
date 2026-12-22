@@ -13,7 +13,7 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{event.name} — Software Quality Engineering Conference in Lithuania</title>
+    <title>{event.name} - Software Quality Engineering Conference in Lithuania</title>
     <meta name="description" content={event.visionText} />
   </head>
   <body class="signal-theme signal-site bg-[#08080A] text-zinc-100 antialiased selection:bg-emerald-400 selection:text-zinc-950">
@@ -49,27 +49,19 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
         <a href="#faq">FAQ</a>
         <a href="/donate">Donate 1.2%</a>
       </nav>
-      <a class="signal-header-cta" href="#register">Stay in the loop <span aria-hidden="true">↗</span></a>
+      <a class="signal-header-cta" href="#join-us">Stay in the loop <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="top">
       <section class="signal-hero">
-        <div class="signal-copy">
-          <p class="signal-status"><span></span> QUALITY IS ALWAYS IN MOTION</p>
-          <h1>Feel the <span>pulse.</span></h1>
-          <svg class="pulse-wave" viewBox="0 0 640 120" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 60H95l22-1 16-9 13 20 17-44 20 73 18-40h47l17-2 14-13 12 28 16-45 18 58 16-30h54l18-1 15-12 15 24 16-37 18 49 16-23h65" />
-          </svg>
-          <p>{event.visionText}</p>
-          <div class="signal-actions">
-            <a class="signal-button" href="#past-editions">Discover the archive <span aria-hidden="true">↗</span></a>
-            <a class="signal-secondary" href="#register">Join the waitlist <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="signal-meta">{event.city.toUpperCase()} <b>·</b> {event.edition.toUpperCase()}</p>
-        </div>
-        <div class="pulse-art" aria-hidden="true">
+        <div class="pulse-art">
           <div class="pulse-hero-logo">
             <div class="pulse-logo-svg" set:html={brandLogo}></div>
+          </div>
+          <p class="pulse-tagline">Free conference for software quality specialists</p>
+          <p class="pulse-tagline">4th edition <b>|</b> April 29th, 2027 <b>|</b> Vilnius</p>
+          <div class="signal-actions">
+            <a class="signal-button" href="#join-us">JOIN US ↓</a>
           </div>
         </div>
       </section>
@@ -91,7 +83,7 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
             {event.visionText}
           </p>
           <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            Hosted in Lithuania, QLTY PULSE brings together QA engineers, SDETs, developers, and engineering leaders for practical talks and candid peer discussions—completely free of charge.
+            Hosted in Lithuania, QLTY PULSE brings together QA engineers, SDETs, developers, and engineering leaders for practical talks and candid peer discussions - completely free of charge.
           </p>
         </div>
         <div class="grid grid-cols-2 gap-4 lg:col-span-5">
@@ -106,6 +98,63 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
           <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
             <div class="text-3xl font-extrabold text-white">3</div>
             <div class="mt-1 text-sm text-zinc-400">Editions (2024, 2025, 2026)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join us: three ways in -->
+    <section id="join-us" class="reveal border-b border-zinc-800/70 py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="text-center text-xs font-semibold uppercase tracking-widest text-emerald-400">Three ways in</p>
+        <h2 class="mt-2 text-center text-3xl font-bold text-white">Join us!</h2>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <div class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7 text-center">
+            <h3 class="text-2xl font-bold text-white">Join as Speaker</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
+              Tell us the story you earned in the trenches. We want talks and workshops on testing,
+              automation, tooling, culture and craft - first-time speakers welcome, the stage is yours.
+            </p>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSe0QeDLxDMMNPgDWAr142ZnTi61Vuwdh_TwaO-bZ6M19ng8bg/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-emerald-400 px-5 py-3 text-sm font-bold text-zinc-950 transition hover:bg-emerald-300"
+            >
+              Call for papers ↗
+            </a>
+            <p class="mt-3 text-xs text-zinc-500">Deadline - February 28th, 2027</p>
+          </div>
+          <div class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7 text-center">
+            <h3 class="text-2xl font-bold text-white">Attend as Listener</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
+              Every seat is free, on purpose. Come for the talks, stay for the hallway conversations
+              that outlive the agenda.
+            </p>
+            <button
+              type="button"
+              disabled
+              class="mt-6 w-full cursor-not-allowed rounded-lg bg-zinc-800 px-5 py-3 text-sm font-bold text-zinc-500"
+            >
+              Register
+            </button>
+            <p class="mt-3 text-xs text-zinc-500">Follow us so you don't miss registration when it opens.</p>
+          </div>
+          <div class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7 text-center">
+            <h3 class="text-2xl font-bold text-white">Join as Sponsor</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
+              Put your team in front of the people who test and ship what your company runs on - logo on
+              the stage, the site and every recording.
+            </p>
+            <a
+              href="/files/Sponsorship%20-%202027.pdf"
+              target="_blank"
+              rel="noopener"
+              class="mt-6 inline-flex w-full items-center justify-center rounded-lg border border-emerald-400/60 bg-emerald-400/10 px-5 py-3 text-sm font-bold text-emerald-300 transition hover:bg-emerald-400 hover:text-zinc-950"
+            >
+              Become a sponsor
+            </a>
+            <p class="mt-3 text-xs text-zinc-500">Sponsorship keeps every seat free for the community.</p>
           </div>
         </div>
       </div>
@@ -169,7 +218,7 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
             <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Community Memories</p>
             <h2 class="mt-2 text-3xl font-bold text-white">Event Photo Gallery</h2>
             <p class="mt-2 text-sm text-zinc-400">
-              Captured by {photoGallery.photographer} across QLTY Pulse 2024, 2025, and 2026.
+              Captured by {photoGallery.photographer} across QLTY PULSE 2024, 2025, and 2026.
             </p>
           </div>
           <a
@@ -236,7 +285,7 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Video Archive</p>
-            <h2 class="mt-2 text-3xl font-bold text-white">Past Editions Talks</h2>
+            <h2 class="mt-2 text-3xl font-bold text-white">Talks from Past Editions</h2>
             <div class="mt-3 flex gap-2">
               <a href="/2024" class="text-xs font-semibold text-zinc-400 transition hover:text-emerald-300">2024 edition</a>
               <span class="text-zinc-700">•</span>
@@ -351,7 +400,7 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="reveal border-b border-zinc-800/70 py-20">
+    <section id="faq" class="reveal py-20">
       <div class="mx-auto max-w-4xl px-4 sm:px-6">
         <p class="text-center text-xs font-semibold uppercase tracking-widest text-emerald-400">Good to Know</p>
         <h2 class="mt-2 text-center text-3xl font-bold text-white">Frequently Asked Questions</h2>
@@ -365,125 +414,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
               <p class="mt-3 text-sm leading-relaxed text-zinc-400">{item.answer}</p>
             </details>
           ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Registration & Sponsor Forms -->
-    <section id="register" class="reveal py-20">
-      <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2">
-        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
-          <span class="rounded-md bg-zinc-800 px-2.5 py-1 text-xs font-bold text-zinc-300">Speakers</span>
-          <h3 class="mt-3 text-2xl font-bold text-white">Become a Speaker</h3>
-          <p class="mt-2 text-sm text-zinc-400">
-            Propose a talk for the next QLTY PULSE.
-          </p>
-
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSe0QeDLxDMMNPgDWAr142ZnTi61Vuwdh_TwaO-bZ6M19ng8bg/viewform"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-6 inline-flex w-full items-center justify-center rounded-lg border border-emerald-400/60 bg-emerald-400/10 px-5 py-3 text-sm font-bold text-emerald-300 transition hover:bg-emerald-400 hover:text-zinc-950"
-          >
-            Register here ↗
-          </a>
-        </div>
-        <!-- Attendee Registration -->
-        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
-          <span class="rounded-md bg-emerald-400/15 px-2.5 py-1 text-xs font-bold text-emerald-300">Attendees</span>
-          <h3 class="mt-3 text-2xl font-bold text-white">Join the Waitlist</h3>
-          <p class="mt-2 text-sm text-zinc-400">
-            Leave your details to get a notification when registration opens.
-          </p>
-          <form action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-4">
-            <input type="hidden" name="access_key" value="87b90d1b-1b24-448e-98c8-d6dac5241120" />
-            <input type="hidden" name="subject" value="QLTY PULSE Attendee Registration" />
-            <div>
-              <label class="block text-xs font-semibold uppercase text-zinc-400">Full Name</label>
-              <input
-                type="text"
-                name="name"
-                required
-                placeholder="Vardenis Pavardenis"
-                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase text-zinc-400">Email Address</label>
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="you@company.com"
-                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase text-zinc-400">Company / Role</label>
-              <input
-                type="text"
-                name="role"
-                placeholder="QA Engineer / SDET"
-                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
-              />
-            </div>
-            <button
-              type="submit"
-              class="w-full rounded-lg bg-emerald-400 px-5 py-3 text-sm font-bold text-zinc-950 transition hover:bg-emerald-300"
-            >
-              Notify Me
-            </button>
-          </form>
-        </div>
-
-        <!-- Sponsor-->
-        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-7">
-          <span class="rounded-md bg-zinc-800 px-2.5 py-1 text-xs font-bold text-zinc-300">Partners</span>
-          <h3 class="mt-3 text-2xl font-bold text-white">Become a Sponsor</h3>
-          <p class="mt-2 text-sm text-zinc-400">
-            Support the Lithuanian QA community in the next QLTY PULSE.
-          </p>
-          <a href="public/files/Sponsorship - 2027.pdf" target="_blank" rel="noopener">More info here</a>
-          <form action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-4">
-            <input type="hidden" name="access_key" value="2ab684d4-6b03-4ff0-a9b3-ae5467f56ba1" />
-            <input type="hidden" name="subject" value="QLTY PULSE Partner" />
-            <div>
-              <label class="block text-xs font-semibold uppercase text-zinc-400">Your Name & Company</label>
-              <input
-                type="text"
-                name="organization"
-                required
-                placeholder="Name — Company"
-                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase text-zinc-400">Work Email</label>
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="partner@company.com"
-                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase text-zinc-400">Inquiry Type & Message</label>
-              <textarea
-                name="message"
-                rows="3"
-                required
-                placeholder="Interested in sponsoring or submitting a talk abstract..."
-                class="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
-              ></textarea>
-            </div>
-            <button
-              type="submit"
-              class="w-full rounded-lg border border-emerald-400/60 bg-emerald-400/10 px-5 py-3 text-sm font-bold text-emerald-300 transition hover:bg-emerald-400 hover:text-zinc-950"
-            >
-              Send Inquiry
-            </button>
-          </form>
         </div>
       </div>
     </section>
@@ -511,7 +441,7 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
     <!-- Footer -->
     <footer class="border-t border-zinc-800/80 py-10 text-center text-xs text-zinc-500">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <p>© {new Date().getFullYear()} {event.name} — Software Quality Community Conference in Lithuania.</p>
+        <p>© {new Date().getFullYear()} {event.name} - Software Quality Community Conference in Lithuania.</p>
         <div class="mt-3 flex justify-center gap-6">
           <a href={event.youtubeChannel} target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300">YouTube</a>
           <a href="https://www.linkedin.com/company/qlty-pulse/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300">LinkedIn</a>
@@ -664,8 +594,7 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
     white-space: nowrap;
   }
 
-  .signal-nav a:hover,
-  .signal-secondary:hover {
+  .signal-nav a:hover {
     color: #30b18f;
   }
 
@@ -687,63 +616,9 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
   }
 
   /* Cursor-reactive tilt, same recipe as the original qlty-pulse.com hero */
-  .signal-hero > .pulse-art,
-  .signal-hero > .signal-copy {
+  .signal-hero > .pulse-art {
     transition: transform 300ms ease-out;
     transform: perspective(500px) rotateX(var(--cursor-tilt-x, 0deg)) rotateY(var(--cursor-tilt-y, 0deg));
-  }
-
-  .signal-copy {
-    grid-row: 2;
-    max-width: 760px;
-    padding: 0 0 clamp(24px, 4vh, 48px);
-    position: relative;
-    text-align: center;
-    width: min(88vw, 760px);
-    justify-self: center;
-    z-index: 2;
-  }
-
-  .signal-status {
-    color: #79d6bd;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px;
-    letter-spacing: .12em;
-    margin: 0;
-  }
-
-  .signal-status > span {
-    animation: signal-blink 1.6s ease-in-out infinite;
-    background: #30b18f;
-    border-radius: 50%;
-    display: inline-block;
-    height: 7px;
-    margin-right: 8px;
-    width: 7px;
-  }
-
-  .signal-copy h1 {
-    font-size: clamp(44px, 5.5vw, 72px);
-    letter-spacing: -.09em;
-    line-height: .95;
-    margin: 12px 0;
-    position: relative;
-    z-index: 1;
-  }
-
-  .signal-copy h1 span {
-    color: #30b18f;
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-  }
-
-  .signal-copy > p:not(.signal-status, .signal-meta) {
-    color: #aaa7b0;
-    font-size: 12px;
-    line-height: 1.6;
-    margin: 0 auto;
-    max-width: 560px;
   }
 
   .signal-actions {
@@ -752,7 +627,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
     flex-wrap: wrap;
     justify-content: center;
     gap: 22px;
-    margin-top: 18px;
   }
 
   .signal-button {
@@ -775,17 +649,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
     transform: translateY(-2px);
   }
 
-  .signal-secondary {
-    color: #d4d0d7;
-    font-size: 12px;
-    transition: color .2s;
-  }
-
-  .signal-secondary span {
-    color: #30b18f;
-    margin-left: 6px;
-  }
-
   .signal-meta {
     color: #85828d;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -799,18 +662,32 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
     margin: 0 5px;
   }
 
+  /* The hero is one centred column: tagline, pulsing logo, actions, meta */
   .pulse-art {
     align-items: center;
     box-sizing: border-box;
     display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.6vh, 28px);
     grid-row: 1;
     justify-content: center;
     min-height: 0;
-    padding-top: 24px;
+    padding: 24px 0 clamp(24px, 4vh, 48px);
     position: relative;
     width: 100%;
     perspective: 1000px;
     transform-style: preserve-3d;
+  }
+
+  .pulse-tagline {
+    color: #ffffff;
+    font-size: clamp(15px, 1.8vw, 22px);
+    font-weight: 500;
+    letter-spacing: .01em;
+    line-height: 1.3;
+    margin: 0;
+    max-width: min(88vw, 720px);
+    text-align: center;
   }
 
   /* The original hero logo: full-width brand SVG, no card or orbit around it */
@@ -861,25 +738,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
   .pulse-hero-logo :global(.ripple-three) {
     --ripple-peak: .35;
     animation-delay: .24s;
-  }
-
-  .pulse-wave {
-    height: 68px;
-    left: -5%;
-    overflow: visible;
-    position: absolute;
-    top: 26px;
-    width: 110%;
-    z-index: 2;
-  }
-
-  .pulse-wave path {
-    animation: wave-shift 5s linear infinite;
-    fill: none;
-    stroke: #79d6bd;
-    stroke-dasharray: 8 5;
-    stroke-width: 2;
-    vector-effect: non-scaling-stroke;
   }
 
   .signal-stats {
@@ -957,7 +815,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
   .signal-site .agenda-card,
   .signal-site #talks-grid .talk-card,
   .signal-site #gallery a,
-  .signal-site #register > div > div,
   .signal-site details {
     transition: border-color .25s, background-color .25s, transform .25s, box-shadow .25s;
   }
@@ -965,7 +822,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
   .signal-site .agenda-card:hover,
   .signal-site #talks-grid .talk-card:hover,
   .signal-site #gallery a:hover,
-  .signal-site #register > div > div:hover,
   .signal-site details:hover {
     border-color: #30b18f88;
     box-shadow: 0 12px 35px #0003;
@@ -1019,14 +875,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
 
   @keyframes bug-bob {
     50% { transform: translateY(-2px); }
-  }
-
-  @keyframes signal-blink {
-    50% { opacity: .35; }
-  }
-
-  @keyframes wave-shift {
-    to { stroke-dashoffset: -52; }
   }
 
   /* human resting rate: sharp lub at 50ms, softer dub at 170ms, then diastole */
@@ -1111,24 +959,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
       display: none;
     }
 
-    .signal-copy {
-      width: 86vw;
-      padding-bottom: 28px;
-    }
-
-    .signal-copy h1 {
-      font-size: clamp(42px, 12vw, 64px);
-    }
-
-    .pulse-wave {
-      height: 52px;
-      top: 22px;
-    }
-
-    .pulse-art {
-      min-height: 0;
-    }
-
     .signal-stats {
       gap: 18px 0;
       grid-template-columns: 1fr 1fr;
@@ -1163,10 +993,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
       min-height: calc(100svh - 92px);
     }
 
-    .signal-copy h1 {
-      font-size: clamp(42px, 13vw, 54px);
-    }
-
     .signal-actions {
       gap: 14px;
     }
@@ -1185,8 +1011,6 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
       scroll-behavior: auto;
     }
 
-    .pulse-wave path,
-    .signal-status > span,
     .pixel-bug svg,
     .pulse-hero-logo :global(.mark),
     .pulse-hero-logo :global(.mark-pulse),
