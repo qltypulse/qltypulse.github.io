@@ -460,7 +460,7 @@ const brandLogo = logoSvg.replace(/^<\?xml[^>]*>\s*/, '');
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
         document.body.classList.add('motion-ready');
         revealItems.forEach((item) => revealObserver.observe(item));
       }
